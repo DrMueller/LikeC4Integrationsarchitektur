@@ -23,33 +23,33 @@ steps:
     artifact: drmuellers-cloud-site
     displayName: Download deployable site artifact
 
-  - bash: |
-      set -euo pipefail
-      version="$(terraformVersion)"
-      archive="terraform_${version}_linux_amd64.zip"
-      workdir="$(Agent.TempDirectory)/terraform-install"
-      mkdir -p "$workdir" "$HOME/.local/bin"
-      cd "$workdir"
-      curl -fsSLo "$archive" "https://releases.hashicorp.com/terraform/${version}/${archive}"
-      curl -fsSLo SHA256SUMS "https://releases.hashicorp.com/terraform/${version}/terraform_${version}_SHA256SUMS"
-      grep " ${archive}$" SHA256SUMS | sha256sum --check --status
-      unzip -oq "$archive" -d "$HOME/.local/bin"
-      echo "##vso[task.prependpath]$HOME/.local/bin"
-      "$HOME/.local/bin/terraform" version
+  - task: ms-devlabs.custom-terraform-tasks.custom-terraform-installer-task.TerraformInstaller@0
     displayName: Install Terraform $(terraformVersion)
+    inputs:
+      terraformVersion: $(terraformVersion)
+
+  - task: ms-devlabs.custom-terraform-tasks.custom-terraform-release-task.TerraformTaskV2@2
+    displayName: Terraform init
+    inputs:
+      provider: azurerm
+      command: init
+      workingDirectory: infra/terraform
+      backendServiceArm: TerraformConnection2
+      backendAzureRmResourceGroupName: Matthias
+      backendAzureRmStorageAccountName: terraformstuff
+      backendAzureRmContainerName: terraformstuffblob
+      backendAzureRmKey: tf/terraform.tfstate
 
   - task: AzureCLI@2
-    displayName: Provision or reconcile Static Web App with Terraform
+    displayName: Import existing resources into Terraform state
     inputs:
       azureSubscription: 'TerraformConnection2'
+      addSpnToEnvironment: true
       scriptType: bash
       scriptLocation: inlineScript
-      addSpnToEnvironment: true
       workingDirectory: infra/terraform
       inlineScript: |
         set -euo pipefail
-        az extension add --name staticwebapp --upgrade --only-show-errors
-
         export ARM_USE_OIDC=true
         export ARM_USE_AZUREAD=true
         export ARM_CLIENT_ID="$servicePrincipalId"
@@ -58,22 +58,6 @@ steps:
         export ARM_ADO_PIPELINE_SERVICE_CONNECTION_ID="$AZURESUBSCRIPTION_SERVICE_CONNECTION_ID"
         export ARM_OIDC_REQUEST_TOKEN="$SYSTEM_ACCESSTOKEN"
         export ARM_OIDC_REQUEST_URL="$SYSTEM_OIDCREQUESTURI"
-
-        terraform init -input=false \
-          -backend-config="resource_group_name=$TFSTATE_RESOURCE_GROUP" \
-          -backend-config="storage_account_name=$TFSTATE_STORAGE_ACCOUNT" \
-          -backend-config="container_name=$TFSTATE_CONTAINER" \
-          -backend-config="key=$TFSTATE_KEY" \
-          -backend-config="use_azuread_auth=true" \
-          -backend-config="use_oidc=true" \
-          -backend-config="tenant_id=$tenantId" \
-          -backend-config="client_id=$servicePrincipalId" \
-          -backend-config="subscription_id=$AZURE_SUBSCRIPTION_ID"
-
-        export TF_VAR_subscription_id="$AZURE_SUBSCRIPTION_ID"
-        export TF_VAR_resource_group_name="$AZURE_RESOURCE_GROUP"
-        export TF_VAR_location="$AZURE_LOCATION"
-        export TF_VAR_static_web_app_name="$AZURE_STATIC_WEB_APP_NAME"
 
         resource_group_exists="$(az group exists --name "$AZURE_RESOURCE_GROUP" --output tsv)"
 
@@ -95,30 +79,73 @@ steps:
           fi
         fi
 
-        terraform validate
-        terraform plan -input=false -out=tfplan
-        terraform apply -input=false -auto-approve tfplan
+    env:
+      AZURE_RESOURCE_GROUP: $(AZURE_RESOURCE_GROUP)
+      AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
+      AZURE_STATIC_WEB_APP_NAME: $(AZURE_STATIC_WEB_APP_NAME)
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+      SYSTEM_OIDCREQUESTURI: $(System.OidcRequestUri)
+      TF_VAR_subscription_id: $(AZURE_SUBSCRIPTION_ID)
+      TF_VAR_resource_group_name: $(AZURE_RESOURCE_GROUP)
+      TF_VAR_location: $(AZURE_LOCATION)
+      TF_VAR_static_web_app_name: $(AZURE_STATIC_WEB_APP_NAME)
 
-        deployment_token="`az staticwebapp secrets list --name "$AZURE_STATIC_WEB_APP_NAME" --resource-group "$AZURE_RESOURCE_GROUP" --query properties.apiKey --output tsv`"
-        hostname="`terraform output -raw default_hostname`"
-        echo "Static Web App hostname: $hostname"
+  - task: ms-devlabs.custom-terraform-tasks.custom-terraform-release-task.TerraformTaskV2@2
+    displayName: Terraform validate
+    inputs:
+      provider: azurerm
+      command: validate
+      workingDirectory: infra/terraform
+
+  - task: ms-devlabs.custom-terraform-tasks.custom-terraform-release-task.TerraformTaskV2@2
+    displayName: Terraform plan
+    inputs:
+      provider: azurerm
+      command: plan
+      workingDirectory: infra/terraform
+      environmentServiceNameAzureRM: TerraformConnection2
+      commandOptions: -input=false -out=tfplan
+    env:
+      TF_VAR_subscription_id: $(AZURE_SUBSCRIPTION_ID)
+      TF_VAR_resource_group_name: $(AZURE_RESOURCE_GROUP)
+      TF_VAR_location: $(AZURE_LOCATION)
+      TF_VAR_static_web_app_name: $(AZURE_STATIC_WEB_APP_NAME)
+
+  - task: ms-devlabs.custom-terraform-tasks.custom-terraform-release-task.TerraformTaskV2@2
+    displayName: Terraform apply
+    inputs:
+      provider: azurerm
+      command: apply
+      workingDirectory: infra/terraform
+      environmentServiceNameAzureRM: TerraformConnection2
+      commandOptions: -input=false -auto-approve tfplan
+    env:
+      TF_VAR_subscription_id: $(AZURE_SUBSCRIPTION_ID)
+      TF_VAR_resource_group_name: $(AZURE_RESOURCE_GROUP)
+      TF_VAR_location: $(AZURE_LOCATION)
+      TF_VAR_static_web_app_name: $(AZURE_STATIC_WEB_APP_NAME)
+
+  - task: AzureCLI@2
+    displayName: Read Static Web App deployment token and hostname
+    inputs:
+      azureSubscription: TerraformConnection2
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -euo pipefail
+        az extension add --name staticwebapp --upgrade --only-show-errors
+        deployment_token="$(az staticwebapp secrets list --name "$AZURE_STATIC_WEB_APP_NAME" --resource-group "$AZURE_RESOURCE_GROUP" --query properties.apiKey --output tsv)"
         escaped_token="${deployment_token//'%'/'%AZP25'}"
         escaped_token="${escaped_token//$'\n'/'%0A'}"
         escaped_token="${escaped_token//$'\r'/'%0D'}"
         escaped_token="${escaped_token//';'/'%3B'}"
         escaped_token="${escaped_token//']'/'%5D'}"
         echo "##vso[task.setvariable variable=SWA_DEPLOYMENT_TOKEN;issecret=true]$escaped_token"
+        hostname="$(az staticwebapp show --name "$AZURE_STATIC_WEB_APP_NAME" --resource-group "$AZURE_RESOURCE_GROUP" --query defaultHostname --output tsv)"
+        echo "Static Web App hostname: $hostname"
     env:
-      AZURE_SUBSCRIPTION_ID: $(AZURE_SUBSCRIPTION_ID)
       AZURE_RESOURCE_GROUP: $(AZURE_RESOURCE_GROUP)
-      AZURE_LOCATION: $(AZURE_LOCATION)
       AZURE_STATIC_WEB_APP_NAME: $(AZURE_STATIC_WEB_APP_NAME)
-      TFSTATE_RESOURCE_GROUP: $(TFSTATE_RESOURCE_GROUP)
-      TFSTATE_STORAGE_ACCOUNT: $(TFSTATE_STORAGE_ACCOUNT)
-      TFSTATE_CONTAINER: $(TFSTATE_CONTAINER)
-      TFSTATE_KEY: $(TFSTATE_KEY)
-      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
-      SYSTEM_OIDCREQUESTURI: $(System.OidcRequestUri)
 
   - task: ExtractFiles@1
     displayName: Extract deployment ZIP
