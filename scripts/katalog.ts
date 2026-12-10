@@ -7,22 +7,22 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { LikeC4 } from 'likec4'
-import { owningSystem } from '../test/konventionen.ts'
+import { owningSystem } from '../test/conventions.ts'
 
 export function katalogAlsMarkdown(model) {
   const rows = []
-  const name = sys => (sys ? `${sys.title}${sys.extern ? ' (extern)' : ''} (\`${sys.id}\`)` : '–')
+  const name = system => (system ? `${system.title}${system.external ? ' (extern)' : ''} (\`${system.id}\`)` : '–')
   for (const r of model.relationships()) {
     const id = r.getMetadata('interface_id')
     if (typeof id !== 'string') continue
-    const src = owningSystem(r.source)
-    const tgt = owningSystem(r.target)
+    const source = owningSystem(r.source)
+    const target = owningSystem(r.target)
     rows.push({
       id,
       kind: r.kind || '–',
       title: r.title || '–',
-      source: name(src) === '–' ? r.source.id : name(src),
-      target: name(tgt) === '–' ? r.target.id : name(tgt),
+      source: name(source) === '–' ? r.source.id : name(source),
+      target: name(target) === '–' ? r.target.id : name(target),
       technology: r.technology || '–',
     })
   }

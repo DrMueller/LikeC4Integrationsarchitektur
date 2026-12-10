@@ -1,11 +1,11 @@
 import { expect, test } from 'vitest'
 import { katalogAlsMarkdown } from '../scripts/katalog'
-import { ladeFixture } from './hilfen'
+import { loadFixture } from './helpers'
 
-test('der Katalog listet jede Vertrags-ID samt 1:n-Konsumenten und markiert externe Systeme', async () => {
-  const model = await ladeFixture()
+test('Catalog lists each contract ID with its consumers and marks external systems', async () => {
+  const model = await loadFixture()
   const { markdown, rows } = katalogAlsMarkdown(model)
-  const ids = rows.map(r => r.id)
+  const ids = rows.map(row => row.id)
   expect(ids.filter(id => id === 'IF-0001')).toHaveLength(2)
   expect(ids).toContain('IF-0002')
   expect(ids).toContain('IF-0003')
