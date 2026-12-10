@@ -1,0 +1,27 @@
+views {
+  global style extern_dashed
+
+  // Gesamtübersicht: DrMuellers Cloud mit Subdomains und externe Systeme
+  view index {
+    title 'Landschaft / Gesamtübersicht'
+    include *, drmuellers-cloud.*
+    include drmuellers-cloud.qualitaetsmanagement with { navigateTo subdomain-qualitaetsmanagement }
+    include drmuellers-cloud.forschung-beratung with { navigateTo subdomain-forschung-beratung }
+    include drmuellers-cloud.betriebsservices with { navigateTo subdomain-betriebsservices }
+    include drmuellers-cloud.nachhaltigkeit-mitglieder with { navigateTo subdomain-nachhaltigkeit-mitglieder }
+    include drmuellers-cloud.tierproduktion-logistik with { navigateTo subdomain-tierproduktion-logistik }
+    include drmuellers-cloud.standards-zertifizierung with { navigateTo subdomain-standards-zertifizierung }
+    include drmuellers-cloud.it-datenintegration with { navigateTo subdomain-it-datenintegration }
+    include drmuellers-cloud.zentrale-systeme with { navigateTo subdomain-zentrale-systeme }
+  }
+
+  // Subdomain-Sichten sind in views/subdomains.c4 definiert. Sichten für Systeme, Datenspeicher und Queues entstehen über implicitViews.
+
+  // Diese Datei nicht für Schnittstellen-IDs anpassen. Schnittstellen-Sichten gehören nach views/schnittstellen.c4, z.B.:
+  // view if-xxxx {
+  //   title 'Schnittstellen / IF-xxxx …'
+  //   include
+  //     * -> *
+  //     where metadata.interface_id is 'IF-xxxx'
+  // }
+}

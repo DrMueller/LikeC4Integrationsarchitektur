@@ -1,0 +1,5 @@
+model {
+  externalSystem ledger-api 'Settlement API' {
+    #extern
+  }
+}

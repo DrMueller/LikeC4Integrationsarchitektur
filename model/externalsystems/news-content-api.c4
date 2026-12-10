@@ -1,0 +1,5 @@
+model {
+  externalSystem news-content-api 'Inhalts-API' {
+    #extern
+  }
+}

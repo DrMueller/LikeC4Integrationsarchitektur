@@ -1,0 +1,5 @@
+model {
+  externalSystem regional-data-portals 'External Service Portals' {
+    #extern
+  }
+}

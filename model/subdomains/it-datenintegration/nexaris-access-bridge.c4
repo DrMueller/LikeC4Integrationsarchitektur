@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.it-datenintegration {
+    integrationSystem nexaris-access-bridge 'Access Gateway' {
+      metadata {
+        product_owner 'Harper Ellis'
+      }
+    }
+  }
+}

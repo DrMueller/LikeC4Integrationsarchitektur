@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.nachhaltigkeit-mitglieder {
+    integrationSystem montelis-gateway 'Account Integration Gateway' {
+      metadata {
+        product_owner 'Devon Price'
+      }
+    }
+  }
+}

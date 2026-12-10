@@ -1,0 +1,5 @@
+model {
+  extend drmuellers-cloud {
+    subdomain qualitaetsmanagement 'Quality & Release'
+  }
+}

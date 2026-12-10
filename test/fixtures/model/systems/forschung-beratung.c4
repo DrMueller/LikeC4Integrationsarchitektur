@@ -1,0 +1,18 @@
+model {
+  // Fiktive Beispielsysteme (nur für die Tests) unter einer der festen Subdomains.
+  extend drmuellers-cloud.forschung-beratung {
+      businessSystem kundenverwaltung 'Profilverwaltung' {
+      metadata {
+        product_owner 'Role Profile Owner'
+        product_owner_deputy 'Role Profile Deputy'
+      }
+    }
+
+    supportingSystem adressvalidierung 'Profilprüfung' {
+      metadata {
+        product_owner 'Role Profile Owner'
+        product_owner_deputy 'Role Profile Deputy'
+      }
+    }
+  }
+}

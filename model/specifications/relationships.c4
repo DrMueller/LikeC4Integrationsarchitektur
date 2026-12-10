@@ -1,0 +1,15 @@
+specification {
+  // Kommunikationsart
+  relationship sync {
+    title 'synchron'
+    line solid
+  }
+  relationship async {
+    title 'asynchron'
+    line dotted
+  }
+  relationship DBZugriff {
+    title 'Datenbankzugriff'
+    line dashed
+  }
+}

@@ -1,0 +1,16 @@
+views {
+  global style extern_dashed
+
+  view index {
+    title 'Landschaft / Gesamtübersicht'
+    include *
+  }
+
+  // Fixture-View für die Tests (nicht Teil des echten Repos).
+  view if-0001 {
+    title 'Schnittstellen / IF-0001 Profildaten abfragen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0001'
+  }
+}

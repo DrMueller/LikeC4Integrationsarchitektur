@@ -1,0 +1,5 @@
+model {
+  externalSystem farm-data-feed 'External Data Source' {
+    #extern
+  }
+}

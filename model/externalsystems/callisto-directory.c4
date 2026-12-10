@@ -1,0 +1,5 @@
+model {
+  externalSystem callisto-directory 'Contact Directory Service' {
+    #extern
+  }
+}

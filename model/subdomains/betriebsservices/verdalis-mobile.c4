@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.betriebsservices {
+    businessSystem verdalis-mobile 'Mobile Workspace' {
+      metadata {
+        product_owner 'Avery Brooks'
+      }
+    }
+  }
+}

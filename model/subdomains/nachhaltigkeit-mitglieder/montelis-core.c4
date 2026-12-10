@@ -1,0 +1,15 @@
+model {
+  extend drmuellers-cloud.nachhaltigkeit-mitglieder {
+    businessSystem montelis-core 'Account Core' {
+      metadata {
+        product_owner 'Robin Hayes'
+      }
+    }
+
+    datastore montelis-store 'Account Data Store' {
+      metadata {
+        owner_system 'drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-core'
+      }
+    }
+  }
+}

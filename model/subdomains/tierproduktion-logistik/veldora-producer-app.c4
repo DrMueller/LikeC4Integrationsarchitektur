@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.tierproduktion-logistik {
+    businessSystem veldora-producer-app 'Partner Workspace' {
+      metadata {
+        product_owner 'Parker James'
+      }
+    }
+  }
+}

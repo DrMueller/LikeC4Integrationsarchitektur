@@ -1,0 +1,449 @@
+views {
+  view if-0001 {
+    title 'Schnittstellen / IF-0001 Submit external information'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0001'
+  }
+
+  view if-0002 {
+    title 'Schnittstellen / IF-0002 Retrieve information for further processing'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0002'
+  }
+
+  view if-0003 {
+    title 'Schnittstellen / IF-0003 Kontaktdaten auflösen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0003'
+  }
+
+  view if-0004 {
+    title 'Schnittstellen / IF-0004 Submit review results'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0004'
+  }
+
+  view if-0005 {
+    title 'Schnittstellen / IF-0005 Mobile Workspace calls compatibility gateway'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0005'
+  }
+
+  view if-0006 {
+    title 'Schnittstellen / IF-0006 Core reads portal data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0006'
+  }
+
+  view if-0007 {
+    title 'Schnittstellen / IF-0007 Gateway accesses portal data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0007'
+  }
+
+  view if-0008 {
+    title 'Schnittstellen / IF-0008 Synchronize review and portal data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0008'
+  }
+
+  view if-0009 {
+    title 'Schnittstellen / IF-0009 Previous core reads portal data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0009'
+  }
+
+  view if-0010 {
+    title 'Schnittstellen / IF-0010 Kontaktdaten auflösen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0010'
+  }
+
+  view if-0011 {
+    title 'Schnittstellen / IF-0011 Authenticate staff and retrieve user data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0011'
+  }
+
+  view if-0013 {
+    title 'Schnittstellen / IF-0013 Verarbeitung an Integrationsgateway delegieren'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0013'
+  }
+
+  view if-0014 {
+    title 'Schnittstellen / IF-0014 Review-Modul aufrufen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0014'
+  }
+
+  view if-0015 {
+    title 'Schnittstellen / IF-0015 Verify user identity and account status'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0015'
+  }
+
+  view if-0016 {
+    title 'Schnittstellen / IF-0016 Read contact and payment data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0016'
+  }
+
+  view if-0017 {
+    title 'Schnittstellen / IF-0017 Read settlement records'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0017'
+  }
+
+  view if-0018 {
+    title 'Schnittstellen / IF-0018 Review module reads core data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0018'
+  }
+
+  view if-0019 {
+    title 'Schnittstellen / IF-0019 Next system directly accesses core data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0019'
+  }
+
+  view if-0020 {
+    title 'Schnittstellen / IF-0020 Read and update core information'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0020'
+  }
+
+  view if-0021 {
+    title 'Schnittstellen / IF-0021 Synchronize review and account data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0021'
+  }
+
+  view if-0022 {
+    title 'Schnittstellen / IF-0022 Match contact and operations data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0022'
+  }
+
+  view if-0023 {
+    title 'Schnittstellen / IF-0023 Workspace opens service portal'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0023'
+  }
+
+  view if-0024 {
+    title 'Schnittstellen / IF-0024 Partner workspace calls partner API'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0024'
+  }
+
+  view if-0025 {
+    title 'Schnittstellen / IF-0025 Submit case confirmations and status updates'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0025'
+  }
+
+  view if-0026 {
+    title 'Schnittstellen / IF-0026 Operations system opens staff workspace'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0026'
+  }
+
+  view if-0027 {
+    title 'Schnittstellen / IF-0027 Datenübertragung anstossen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0027'
+  }
+
+  view if-0028 {
+    title 'Schnittstellen / IF-0028 Organisations- und Kontaktdaten beziehen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0028'
+  }
+
+  view if-0029 {
+    title 'Schnittstellen / IF-0029 Verifizierte Profildaten beziehen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0029'
+  }
+
+  view if-0030 {
+    title 'Schnittstellen / IF-0030 Persönliches Zugangs-Token beziehen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0030'
+  }
+
+  view if-0031 {
+    title 'Schnittstellen / IF-0031 Benutzerdaten beziehen und Benutzer verwalten'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0031'
+  }
+
+  view if-0032 {
+    title 'Schnittstellen / IF-0032 Authentifizierungs-Tokens und Claims beziehen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0032'
+  }
+
+  view if-0033 {
+    title 'Schnittstellen / IF-0033 Service-Account-Token beziehen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0033'
+  }
+
+  view if-0034 {
+    title 'Schnittstellen / IF-0034 Administrationskonsole greift auf Identitätsdatenbank zu'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0034'
+  }
+
+  view if-0035 {
+    title 'Schnittstellen / IF-0035 Mobile Workspace calls previous core'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0035'
+  }
+
+  view if-0036 {
+    title 'Schnittstellen / IF-0036 Review-Unterlagen ablegen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0036'
+  }
+
+  view if-0037 {
+    title 'Schnittstellen / IF-0037 Reviewplanung und Reviewstatus austauschen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0037'
+  }
+
+  view if-0038 {
+    title 'Schnittstellen / IF-0038 E-Mails versenden'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0038'
+  }
+
+  view if-0039 {
+    title 'Schnittstellen / IF-0039 Kontaktdaten im Verzeichnisdienst auflösen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0039'
+  }
+
+  view if-0040 {
+    title 'Schnittstellen / IF-0040 Katalogeinträge austauschen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0040'
+  }
+
+  view if-0041 {
+    title 'Schnittstellen / IF-0041 Registereinträge austauschen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0041'
+  }
+
+  view if-0042 {
+    title 'Schnittstellen / IF-0042 Registerdaten für Planung abrufen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0042'
+  }
+
+  view if-0043 {
+    title 'Schnittstellen / IF-0043 Registerdaten für Review-Modul abrufen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0043'
+  }
+
+  view if-0044 {
+    title 'Schnittstellen / IF-0044 Externe Daten über FTP beziehen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0044'
+  }
+
+  view if-0045 {
+    title 'Schnittstellen / IF-0045 Externe Daten aus Webportal beziehen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0045'
+  }
+
+  view if-0046 {
+    title 'Schnittstellen / IF-0046 Katalogeinträge austauschen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0046'
+  }
+
+  view if-0047 {
+    title 'Schnittstellen / IF-0047 Erfüllte Review-Kategorien übermitteln'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0047'
+  }
+
+  view if-0048 {
+    title 'Schnittstellen / IF-0048 News-Beiträge abholen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0048'
+  }
+
+  view if-0049 {
+    title 'Schnittstellen / IF-0049 Retrieve map data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0049'
+  }
+
+  view if-0050 {
+    title 'Schnittstellen / IF-0050 Kennzahlen vorbereiten und berechnen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0050'
+  }
+
+  view if-0051 {
+    title 'Schnittstellen / IF-0051 Kontaktinformationen exportieren'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0051'
+  }
+
+  view if-0052 {
+    title 'Schnittstellen / IF-0052 Abrechnungsinformationen exportieren'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0052'
+  }
+
+  view if-0053 {
+    title 'Schnittstellen / IF-0053 Exchange management data and case plans'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0053'
+  }
+
+  view if-0054 {
+    title 'Schnittstellen / IF-0054 Staff workspace opens operations system'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0054'
+  }
+
+  view if-0055 {
+    title 'Schnittstellen / IF-0055 Push-Nachrichten für mobile Apps auslösen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0055'
+  }
+
+  view if-0056 {
+    title 'Schnittstellen / IF-0056 Auf den Review-Datenspeicher zugreifen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0056'
+  }
+
+  view if-0057 {
+    title 'Schnittstellen / IF-0057 Auf den Intake-Datenspeicher zugreifen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0057'
+  }
+
+  view if-0058 {
+    title 'Schnittstellen / IF-0058 Access portal data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0058'
+  }
+
+  view if-0059 {
+    title 'Schnittstellen / IF-0059 Auf Kerndaten zugreifen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0059'
+  }
+
+  view if-0060 {
+    title 'Schnittstellen / IF-0060 Auf Portaldaten zugreifen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0060'
+  }
+
+  view if-0061 {
+    title 'Schnittstellen / IF-0061 Auf den Identity-Datenspeicher zugreifen'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0061'
+  }
+
+  view if-0062 {
+    title 'Schnittstellen / IF-0062 Access directory SQL data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0062'
+  }
+
+  view if-0063 {
+    title 'Schnittstellen / IF-0063 Access archived directory data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0063'
+  }
+
+  view if-0064 {
+    title 'Schnittstellen / IF-0064 Access directory data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0064'
+  }
+
+  view if-0065 {
+    title 'Schnittstellen / IF-0065 Access shared service data'
+    include
+      * -> *
+      where metadata.interface_id is 'IF-0065'
+  }
+}

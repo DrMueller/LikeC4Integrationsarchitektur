@@ -1,0 +1,212 @@
+model {
+  drmuellers-cloud.qualitaetsmanagement.orvella-core -[sync]-> archiva-document-service 'Review-Unterlagen ablegen' {
+    technology 'SDK'
+    description 'Der Dokumentendienst dient als Dateiablage für Review-Vorgänge. Gespeichert werden Unterlagen, Berichte, Hinweise und Kommentare.'
+    metadata {
+      interface_id 'IF-0036'
+    }
+  }
+
+  drmuellers-cloud.qualitaetsmanagement.orvella-core -[sync]-> audit-ledger 'Reviewplanung und Reviewstatus austauschen' {
+    technology 'SOAP'
+    description 'The external review system manages review schedules and related settlement information. Completed reviews submit timing, policy, and location data.'
+    metadata {
+      interface_id 'IF-0037'
+    }
+  }
+
+  drmuellers-cloud.qualitaetsmanagement.orvella-core -[sync]-> mail-relay 'E-Mails versenden' {
+    technology '.NET'
+    description 'Versenden von Emails'
+    metadata {
+      interface_id 'IF-0038'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-portal -[sync]-> callisto-directory 'Kontaktdaten im Verzeichnisdienst auflösen' {
+    technology 'REST'
+    description 'Resolve contact data by identifier in the external directory service.'
+    metadata {
+      interface_id 'IF-0039'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.verdalis-gateway -[sync]-> callisto-directory 'Kontaktdaten im Verzeichnisdienst auflösen' {
+    technology 'REST'
+    description 'Resolve contact data by identifier in the external directory service.'
+    metadata {
+      interface_id 'IF-0039'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-gateway -[sync]-> callisto-directory 'Kontaktdaten im Verzeichnisdienst auflösen' {
+    technology 'REST'
+    description 'Resolve contact data by identifier in the external directory service.'
+    metadata {
+      interface_id 'IF-0039'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-producer-app -[sync]-> faunus-labels-b 'Katalogeinträge austauschen' {
+    technology 'REST'
+    description 'Austausch von Katalogeinträgen mit einem zentralen, extern betriebenen Katalogdienst.'
+    metadata {
+      interface_id 'IF-0040'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-portal -[sync]-> faunus-registry 'Registereinträge austauschen' {
+    technology 'SOAP'
+    description 'Austausch von Einträgen mit einem zentralen, öffentlich betriebenen Register.'
+    metadata {
+      interface_id 'IF-0041'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-staff-app -[sync]-> faunus-registry 'Registereinträge austauschen' {
+    technology 'SOAP'
+    description 'Austausch von Einträgen mit einem zentralen, öffentlich betriebenen Register.'
+    metadata {
+      interface_id 'IF-0041'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-producer-app -[sync]-> faunus-registry 'Registereinträge austauschen' {
+    technology 'SOAP'
+    description 'Austausch von Einträgen mit einem zentralen, öffentlich betriebenen Register.'
+    metadata {
+      interface_id 'IF-0041'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-core -[sync]-> faunus-registry 'Registerdaten für Planung abrufen' {
+    technology 'SOAP'
+    description 'Retrieve relevant registry data for use in a planning module.'
+    metadata {
+      interface_id 'IF-0042'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-compliance -[sync]-> faunus-registry 'Registerdaten für Review-Modul abrufen' {
+    technology 'SOAP'
+    description 'Retrieve relevant registry data for use in the review module.'
+    metadata {
+      interface_id 'IF-0043'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-portal -[sync]-> slaughter-feed-east 'Externe Daten über FTP beziehen' {
+    technology 'FTP'
+    description 'FTP endpoint for exchanging external data from source A.'
+    metadata {
+      interface_id 'IF-0044'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-portal -[sync]-> slaughter-feed-west 'Externe Daten aus Webportal beziehen' {
+    technology 'Playwright'
+    description 'Retrieve external data through a web portal and import it into the service portal.'
+    metadata {
+      interface_id 'IF-0045'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-core -[sync]-> faunus-labels-a 'Katalogeinträge austauschen' {
+    technology 'SOAP'
+    description 'Austausch von Katalogeinträgen mit einem zentralen, extern betriebenen Katalogdienst.'
+    metadata {
+      interface_id 'IF-0046'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-core -[sync]-> meat-standard-service 'Erfüllte Review-Kategorien übermitteln' {
+    technology 'SOAP'
+    description '''
+      Ein externer Richtliniendienst definiert zusätzliche Vorgaben. Die Review-Regeln des Account Core decken diese Vorgaben mit ab.
+      Damit Informationen nicht mehrfach erfasst werden müssen, sendet das Account Core die erfüllten Kategorien an den externen Richtliniendienst.
+    '''
+    metadata {
+      interface_id 'IF-0047'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> news-content-api 'News-Beiträge abholen' {
+    technology 'REST'
+    description 'Abruf von Beiträgen aus einer externen Inhaltsplattform.'
+    metadata {
+      interface_id 'IF-0048'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> atlas-map-service 'Retrieve map data' {
+    technology 'REST'
+    description 'Retrieve geospatial data for display in the map view.'
+    metadata {
+      interface_id 'IF-0049'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> nutrient-balance-service 'Kennzahlen vorbereiten und berechnen' {
+    technology 'REST'
+    description 'Abruf von Referenzdaten für eine Planung. Übertragung von Eingaben zur Berechnung eines Kennwerts.'
+    metadata {
+      interface_id 'IF-0050'
+    }
+  }
+
+  drmuellers-cloud.it-datenintegration.nexaris-data-flow -[sync]-> ledger-api 'Kontaktinformationen exportieren' {
+    technology 'REST'
+    description '''
+      Export contact information to operational workflows in an external settlement platform.
+      Nur auf UAT.
+      
+      The data exchange service reads entries from the account data store and sends them to the settlement API.
+    '''
+    metadata {
+      interface_id 'IF-0051'
+    }
+  }
+
+  drmuellers-cloud.it-datenintegration.nexaris-data-flow -[sync]-> ledger-api 'Abrechnungsinformationen exportieren' {
+    technology 'REST'
+    description '''
+      Export settlement data.
+      Nur auf UAT.
+      
+      The data exchange service reads entries from the account data store and sends them to the external API for settlement.
+    '''
+    metadata {
+      interface_id 'IF-0052'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-portal -[sync]-> operations-erp 'Exchange management data and case plans' {
+    technology 'REST'
+    metadata {
+      interface_id 'IF-0053'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-staff-app -[sync]-> operations-erp 'Staff workspace opens operations system' {
+    technology 'REST'
+    metadata {
+      interface_id 'IF-0054'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-portal -[sync]-> push-relay 'Push-Nachrichten für mobile Apps auslösen' {
+    technology 'REST'
+    description 'Push-Nachrichten für Mobile Apps.'
+    metadata {
+      interface_id 'IF-0055'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-producer-api -[sync]-> push-relay 'Push-Nachrichten für mobile Apps auslösen' {
+    technology 'REST'
+    description 'Push-Nachrichten für Mobile Apps.'
+    metadata {
+      interface_id 'IF-0055'
+    }
+  }
+}

@@ -1,0 +1,15 @@
+model {
+  extend drmuellers-cloud.it-datenintegration {
+    integrationSystem nexaris-identity-service 'Identity Service' {
+      metadata {
+        product_owner 'Riley Foster'
+      }
+    }
+
+    datastore nexaris-identity-store 'Identity Data Store' {
+      metadata {
+        owner_system 'drmuellers-cloud.it-datenintegration.nexaris-identity-service'
+      }
+    }
+  }
+}

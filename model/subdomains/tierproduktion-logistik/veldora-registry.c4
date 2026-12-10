@@ -1,0 +1,21 @@
+model {
+  extend drmuellers-cloud.tierproduktion-logistik {
+    businessSystem veldora-registry 'Reference Registry' {
+      metadata {
+        product_owner 'Arden Cole'
+      }
+    }
+
+    datastore veldora-sql-store 'Reference SQL Store' {
+      metadata {
+        owner_system 'drmuellers-cloud.tierproduktion-logistik.veldora-registry'
+      }
+    }
+
+    datastore veldora-legacy-stores 'Reference Archive Store' {
+      metadata {
+        owner_system 'drmuellers-cloud.tierproduktion-logistik.veldora-registry'
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+model {
+  extend drmuellers-cloud.betriebsservices {
+    businessSystem verdalis-portal 'Operations Portal' {
+      metadata {
+        product_owner 'Drew Ellis'
+      }
+    }
+
+    datastore verdalis-store 'Operations Data Store' {
+      metadata {
+        owner_system 'drmuellers-cloud.betriebsservices.verdalis-portal'
+      }
+    }
+  }
+}

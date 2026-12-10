@@ -1,0 +1,72 @@
+model {
+  callisto-contact -[sync]-> drmuellers-cloud.tierproduktion-logistik.veldora-portal 'Match contact and operations data' {
+    technology 'REST'
+    description 'The contact service matches identifiers with records in the operations management system. If no match is found, it uses the external directory service. The service portal mediates between both services.'
+    metadata {
+      interface_id 'IF-0022'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-staff-app -[sync]-> drmuellers-cloud.tierproduktion-logistik.veldora-portal 'Workspace opens service portal' {
+    technology 'HTTPS'
+    metadata {
+      interface_id 'IF-0023'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-producer-app -[sync]-> drmuellers-cloud.tierproduktion-logistik.veldora-producer-api 'Partner workspace calls partner API' {
+    technology 'REST'
+    metadata {
+      interface_id 'IF-0024'
+    }
+  }
+
+  operations-erp -[sync]-> drmuellers-cloud.tierproduktion-logistik.veldora-portal 'Submit case confirmations and status updates' {
+    technology 'REST'
+    metadata {
+      interface_id 'IF-0025'
+    }
+  }
+
+  operations-erp -[sync]-> drmuellers-cloud.tierproduktion-logistik.veldora-staff-app 'Operations system opens staff workspace' {
+    technology 'REST'
+    metadata {
+      interface_id 'IF-0026'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-registry -[DBZugriff]-> drmuellers-cloud.tierproduktion-logistik.veldora-sql-store 'Access directory SQL data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0062'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-registry -[DBZugriff]-> drmuellers-cloud.tierproduktion-logistik.veldora-legacy-stores 'Access archived directory data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0063'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-registry -[DBZugriff]-> drmuellers-cloud.tierproduktion-logistik.veldora-registry-store 'Access directory data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0064'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-portal -[DBZugriff]-> drmuellers-cloud.tierproduktion-logistik.veldora-shared-store 'Access shared service data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0065'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-producer-api -[DBZugriff]-> drmuellers-cloud.tierproduktion-logistik.veldora-shared-store 'Access shared service data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0065'
+    }
+  }
+}

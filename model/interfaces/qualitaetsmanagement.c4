@@ -1,0 +1,8 @@
+model {
+  drmuellers-cloud.qualitaetsmanagement.orvella-core -[DBZugriff]-> drmuellers-cloud.qualitaetsmanagement.orvella-store 'Auf den Review-Datenspeicher zugreifen' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0056'
+    }
+  }
+}

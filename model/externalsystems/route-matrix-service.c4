@@ -1,0 +1,5 @@
+model {
+  externalSystem route-matrix-service 'Routenberechnungsdienst' {
+    #extern
+  }
+}

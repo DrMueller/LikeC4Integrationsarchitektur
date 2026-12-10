@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.it-datenintegration {
+    integrationSystem nexaris-data-flow 'Data Exchange Service' {
+      metadata {
+        product_owner 'Quinn Taylor'
+      }
+    }
+  }
+}

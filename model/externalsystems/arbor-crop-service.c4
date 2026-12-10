@@ -1,0 +1,5 @@
+model {
+  externalSystem arbor-crop-service 'External Reference Data Service' {
+    #extern
+  }
+}

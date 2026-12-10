@@ -1,0 +1,36 @@
+model {
+  // Sync, Aufruf über die Systemgrenze.
+  // Aufrufrichtung = Pfeilrichtung (Aufrufer -> Aufgerufener).
+  // IF-0001 hat zwei Konsumenten (1:n-Beispiel); gleiche Vertragsattribute.
+  drmuellers-cloud.qualitaetsmanagement.auftragsverwaltung -[sync]-> drmuellers-cloud.forschung-beratung.kundenverwaltung 'Profildaten abfragen' {
+    technology 'REST'
+     // Neutrale Schnittstellenbeschreibung (Markdown, mehrzeilig).
+    // Backslash doppelt schreiben; [[ ]] wäre ein Element-Link und wird als \\[[ geschrieben.
+    description '''
+      Liefert ein Profil.
+
+      Hinweis: Der Parameter \\[[id]] ist Pflicht; Anzeigename und Kontaktweg sind enthalten.
+    '''
+    link https://specs.example.org/openapi/if-0001.yaml 'OpenAPI'
+    metadata {
+      interface_id 'IF-0001'
+    }
+  }
+
+  drmuellers-cloud.forschung-beratung.adressvalidierung -[sync]-> drmuellers-cloud.forschung-beratung.kundenverwaltung 'Profildaten abfragen' {
+    technology 'REST'
+    link https://specs.example.org/openapi/if-0001.yaml 'OpenAPI'
+    metadata {
+      interface_id 'IF-0001'
+    }
+  }
+
+  // Async: Pfeil folgt dem Nachrichtenfluss (Publisher -> Topic im Integrationssystem).
+  drmuellers-cloud.forschung-beratung.kundenverwaltung -[async]-> drmuellers-cloud.qualitaetsmanagement.esb.kunden-events 'Profiländerung publizieren' {
+    technology 'AMQP'
+    link https://specs.example.org/asyncapi/if-0002.yaml 'AsyncAPI'
+    metadata {
+      interface_id 'IF-0002'
+    }
+  }
+}

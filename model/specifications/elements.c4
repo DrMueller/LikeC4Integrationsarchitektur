@@ -1,0 +1,64 @@
+specification {
+  color landscape-farbe #0F766E
+
+  element landscape {
+    notation 'DrMuellers Cloud'
+    style {
+      color landscape-farbe
+      opacity 12%
+    }
+  }
+
+  // Eigene Farbe nur für Subdomains: keiner der Systemtyp-kinds und keine Theme-Farbe der Systeme hat sie.
+  color subdomain-farbe #9333EA
+
+  // Gruppierung (kein C4-Level)
+  element subdomain {
+    notation 'Subdomain'
+    style {
+      color subdomain-farbe
+      opacity 15%
+    }
+  }
+
+  // Systemtypen für interne Systeme.
+  // Ist der Typ unklar: kind unbekanntesSystem plus metadata systemtyp 'OFFEN' (kein Raten).
+  element businessSystem {
+    notation 'Business-System'
+    style { color blue }
+  }
+  element integrationSystem {
+    notation 'Integrationssystem'
+    style { color indigo }
+  }
+  element platformSystem {
+    notation 'Plattform-System'
+    style { color green }
+  }
+  element supportingSystem {
+    notation 'Supporting System'
+    style { color gray }
+  }
+
+  color external-system-farbe #B45309
+
+  element externalSystem {
+    notation 'Externes System'
+    style { color external-system-farbe }
+  }
+
+  // Platzhalter für ein internes System, dessen Typ noch nicht festgelegt wurde.
+  element unbekanntesSystem {
+    notation 'Systemtyp offen'
+    style { color slate }
+  }
+
+  element datastore {
+    notation 'Datenspeicher'
+    style { shape storage }
+  }
+  element queue {
+    notation 'Queue / Topic'
+    style { shape queue }
+  }
+}

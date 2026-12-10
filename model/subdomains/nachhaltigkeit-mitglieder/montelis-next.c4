@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.nachhaltigkeit-mitglieder {
+    businessSystem montelis-next 'Account Next' {
+      metadata {
+        product_owner 'Skyler Hayes'
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+views {
+  view subdomain-qualitaetsmanagement of drmuellers-cloud.qualitaetsmanagement {
+    title 'Quality & Release'
+    include *, -> drmuellers-cloud.qualitaetsmanagement.* ->
+  }
+
+  view subdomain-forschung-beratung of drmuellers-cloud.forschung-beratung {
+    title 'Data Services'
+    include *, -> drmuellers-cloud.forschung-beratung.* ->
+  }
+
+  view subdomain-betriebsservices of drmuellers-cloud.betriebsservices {
+    title 'Operations & Workflow'
+    include *, -> drmuellers-cloud.betriebsservices.* ->
+  }
+
+  view subdomain-nachhaltigkeit-mitglieder of drmuellers-cloud.nachhaltigkeit-mitglieder {
+    title 'Accounts & Relations'
+    include *, -> drmuellers-cloud.nachhaltigkeit-mitglieder.* ->
+  }
+
+  view subdomain-tierproduktion-logistik of drmuellers-cloud.tierproduktion-logistik {
+    title 'Service Delivery'
+    include *, -> drmuellers-cloud.tierproduktion-logistik.* ->
+  }
+
+  view subdomain-standards-zertifizierung of drmuellers-cloud.standards-zertifizierung {
+    title 'Policy & Review'
+    include *, -> drmuellers-cloud.standards-zertifizierung.* ->
+  }
+
+  view subdomain-it-datenintegration of drmuellers-cloud.it-datenintegration {
+    title 'Integration Services'
+    include *, -> drmuellers-cloud.it-datenintegration.* ->
+  }
+
+  view subdomain-zentrale-systeme of drmuellers-cloud.zentrale-systeme {
+    title 'Central Systems'
+    include *, -> drmuellers-cloud.zentrale-systeme.* ->
+  }
+}

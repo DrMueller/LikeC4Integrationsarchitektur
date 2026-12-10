@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.betriebsservices {
+    integrationSystem verdalis-gateway 'Operations Integration Gateway' {
+      metadata {
+        product_owner 'Riley Carter'
+      }
+    }
+  }
+}

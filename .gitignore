@@ -1,0 +1,7 @@
+node_modules/
+dist/
+infra/terraform/.terraform/
+infra/terraform/terraform.tfstate.d/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/*.tfplan

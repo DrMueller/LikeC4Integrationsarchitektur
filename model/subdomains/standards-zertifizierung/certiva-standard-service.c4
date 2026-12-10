@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.standards-zertifizierung {
+    supportingSystem certiva-standard-service 'Policy Support Service' {
+      metadata {
+        product_owner 'Bailey Jordan'
+      }
+    }
+  }
+}

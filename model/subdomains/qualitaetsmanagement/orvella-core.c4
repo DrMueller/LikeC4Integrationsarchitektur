@@ -1,0 +1,15 @@
+model {
+  extend drmuellers-cloud.qualitaetsmanagement {
+    businessSystem orvella-core 'Review Workspace' {
+      metadata {
+        product_owner 'Alex Morgan'
+      }
+    }
+
+    datastore orvella-store 'Review Data Store' {
+      metadata {
+        owner_system 'drmuellers-cloud.qualitaetsmanagement.orvella-core'
+      }
+    }
+  }
+}

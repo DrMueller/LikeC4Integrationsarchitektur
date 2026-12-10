@@ -1,0 +1,151 @@
+model {
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-core -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-data-flow 'Datenübertragung anstossen' {
+    technology 'REST'
+    description 'Account Core starts the data exchange to submit a settlement request to the external settlement API.'
+    metadata {
+      interface_id 'IF-0027'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-reference-service 'Organisations- und Kontaktdaten beziehen' {
+    technology 'REST'
+    description 'Retrieve organization, unit, and contact information.'
+    metadata {
+      interface_id 'IF-0028'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-reference-service 'Organisations- und Kontaktdaten beziehen' {
+    technology 'REST'
+    description 'Retrieve organization, unit, and contact information.'
+    metadata {
+      interface_id 'IF-0028'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-access-bridge 'Verifizierte Profildaten beziehen' {
+    technology 'REST'
+    description '''
+      Retrieve verified profile data.
+      Retrieve a personal access token.
+    '''
+    metadata {
+      interface_id 'IF-0029'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-access-bridge 'Verifizierte Profildaten beziehen' {
+    technology 'REST'
+    description '''
+      Retrieve verified profile data.
+      Retrieve a personal access token.
+    '''
+    metadata {
+      interface_id 'IF-0029'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-access-bridge 'Persönliches Zugangs-Token beziehen' {
+    technology 'OIDC'
+    description '''
+      Retrieve verified profile data.
+      Retrieve a personal access token.
+    '''
+    metadata {
+      interface_id 'IF-0030'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-access-bridge 'Persönliches Zugangs-Token beziehen' {
+    technology 'OIDC'
+    description '''
+      Retrieve verified profile data.
+      Retrieve a personal access token.
+    '''
+    metadata {
+      interface_id 'IF-0030'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.verdalis-core -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-identity-service 'Benutzerdaten beziehen und Benutzer verwalten' {
+    technology 'REST'
+    description 'The identity service provides authentication tokens and profile data. Connected systems can also create and manage profiles.'
+    metadata {
+      interface_id 'IF-0031'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-identity-service 'Benutzerdaten beziehen und Benutzer verwalten' {
+    technology 'REST'
+    description 'The identity service provides authentication tokens and profile data. Connected systems can also create and manage profiles.'
+    metadata {
+      interface_id 'IF-0031'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-identity-service 'Benutzerdaten beziehen und Benutzer verwalten' {
+    technology 'REST'
+    description 'The identity service provides authentication tokens and profile data. Connected systems can also create and manage profiles.'
+    metadata {
+      interface_id 'IF-0031'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.verdalis-core -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-identity-service 'Authentifizierungs-Tokens und Claims beziehen' {
+    technology 'OpenId-Connect'
+    description 'The identity service provides authentication tokens and authorization claims.'
+    metadata {
+      interface_id 'IF-0032'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-identity-service 'Authentifizierungs-Tokens und Claims beziehen' {
+    technology 'OpenId-Connect'
+    description 'The identity service provides authentication tokens and authorization claims.'
+    metadata {
+      interface_id 'IF-0032'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-identity-service 'Authentifizierungs-Tokens und Claims beziehen' {
+    technology 'OpenId-Connect'
+    description 'The identity service provides authentication tokens and authorization claims.'
+    metadata {
+      interface_id 'IF-0032'
+    }
+  }
+
+  drmuellers-cloud.it-datenintegration.nexaris-identity-console -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-identity-service 'Authentifizierungs-Tokens und Claims beziehen' {
+    technology 'OpenId-Connect'
+    description '''
+      The identity admin console receives authentication tokens and authorization claims.
+      
+      The identity service provides authentication tokens and authorization claims.
+    '''
+    metadata {
+      interface_id 'IF-0032'
+    }
+  }
+
+  drmuellers-cloud.it-datenintegration.nexaris-insight-service -[sync]-> drmuellers-cloud.it-datenintegration.nexaris-access-bridge 'Service-Account-Token beziehen' {
+    technology 'REST'
+    description 'Retrieve an access token for service-to-service communication.'
+    metadata {
+      interface_id 'IF-0033'
+    }
+  }
+
+  drmuellers-cloud.it-datenintegration.nexaris-identity-console -[DBZugriff]-> drmuellers-cloud.it-datenintegration.nexaris-identity-store 'Administrationskonsole greift auf Identitätsdatenbank zu' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0034'
+    }
+  }
+
+  drmuellers-cloud.it-datenintegration.nexaris-identity-service -[DBZugriff]-> drmuellers-cloud.it-datenintegration.nexaris-identity-store 'Auf den Identity-Datenspeicher zugreifen' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0061'
+    }
+  }
+}

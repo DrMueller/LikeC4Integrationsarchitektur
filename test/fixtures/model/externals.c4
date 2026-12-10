@@ -1,0 +1,7 @@
+model {
+  // Product Owner ist bei externen Systemen optional.
+  externalSystem postdienst 'Adressdienst (extern)' {
+    #extern
+    description 'Fiktives Beispiel: externer Partner, nur so weit modelliert, wie Schnittstellen es brauchen.'
+  }
+}

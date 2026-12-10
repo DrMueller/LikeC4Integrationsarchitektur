@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.it-datenintegration {
+    platformSystem nexaris-insight-service 'Analytics Service' {
+      metadata {
+        product_owner 'Logan Hayes'
+      }
+    }
+  }
+}

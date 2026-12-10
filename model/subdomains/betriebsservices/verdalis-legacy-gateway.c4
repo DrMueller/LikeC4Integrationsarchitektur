@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.betriebsservices {
+    integrationSystem verdalis-legacy-gateway 'Compatibility Gateway' {
+      metadata {
+        product_owner 'Taylor Quinn'
+      }
+    }
+  }
+}

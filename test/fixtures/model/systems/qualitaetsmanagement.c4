@@ -1,0 +1,28 @@
+model {
+  // Fiktive Beispielsysteme (nur für die Tests) unter einer der festen Subdomains.
+  extend drmuellers-cloud.qualitaetsmanagement {
+      businessSystem auftragsverwaltung 'Vorgangsverwaltung' {
+      description 'Verwaltet Datensätze über den gesamten Lebenszyklus.'
+      metadata {
+        product_owner 'Role Process Owner'
+        product_owner_deputy 'Role Process Deputy'
+      }
+
+      datastore auftrags-db 'Vorgangs-Datenspeicher' {
+        technology 'PostgreSQL'
+      }
+    }
+
+    integrationSystem esb 'Integrationsplattform' {
+      metadata {
+        product_owner 'Role Integration Owner'
+        product_owner_deputy 'Role Integration Deputy'
+      }
+
+      // Topic unter dem Integrationssystem
+      queue kunden-events 'Topic Profiländerung' {
+        technology 'AMQP Topic'
+      }
+    }
+  }
+}

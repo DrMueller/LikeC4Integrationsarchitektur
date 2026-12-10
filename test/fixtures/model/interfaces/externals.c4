@@ -1,0 +1,10 @@
+model {
+  drmuellers-cloud.forschung-beratung.adressvalidierung -[sync]-> postdienst 'Kontaktweg prüfen' {
+    technology 'REST'
+    // Einzeilige Beschreibung: einfache Anführungszeichen, Apostroph mit Backslash.
+    description 'Prüft die Kontaktangabe gegen den externen Dienst (Partner\'s API).'
+    metadata {
+      interface_id 'IF-0003'
+    }
+  }
+}

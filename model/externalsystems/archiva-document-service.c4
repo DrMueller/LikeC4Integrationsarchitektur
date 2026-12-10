@@ -1,0 +1,5 @@
+model {
+  externalSystem archiva-document-service 'Dokumentenablage' {
+    #extern
+  }
+}

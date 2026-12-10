@@ -1,0 +1,5 @@
+model {
+  externalSystem identity-federation 'Externer Identitätsdienst' {
+    #extern
+  }
+}

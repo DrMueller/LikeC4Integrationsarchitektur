@@ -1,0 +1,59 @@
+model {
+  callisto-contact -[sync]-> drmuellers-cloud.betriebsservices.verdalis-gateway 'Kontaktdaten auflösen' {
+    technology 'REST'
+    description 'The contact service resolves the record associated with an identifier. If there is no match, it uses the external directory service as a fallback.'
+    metadata {
+      interface_id 'IF-0003'
+    }
+  }
+
+  field-certification -[sync]-> drmuellers-cloud.betriebsservices.verdalis-gateway 'Submit review results' {
+    technology 'REST'
+    description 'An external review program submits results to the process gateway.'
+    metadata {
+      interface_id 'IF-0004'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.verdalis-mobile -[sync]-> drmuellers-cloud.betriebsservices.verdalis-legacy-gateway 'Mobile Workspace calls compatibility gateway' {
+    technology 'REST'
+    metadata {
+      interface_id 'IF-0005'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.verdalis-core -[DBZugriff]-> drmuellers-cloud.betriebsservices.verdalis-store 'Core reads portal data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0006'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.verdalis-gateway -[DBZugriff]-> drmuellers-cloud.betriebsservices.verdalis-store 'Gateway accesses portal data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0007'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.field-audit-sync -[DBZugriff]-> drmuellers-cloud.betriebsservices.verdalis-store 'Synchronize review and portal data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0008'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.legacy-core -[DBZugriff]-> drmuellers-cloud.betriebsservices.verdalis-store 'Previous core reads portal data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0009'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.verdalis-portal -[DBZugriff]-> drmuellers-cloud.betriebsservices.verdalis-store 'Access portal data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0058'
+    }
+  }
+}

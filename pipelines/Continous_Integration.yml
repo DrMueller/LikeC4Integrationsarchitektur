@@ -1,0 +1,34 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseNode@1
+    displayName: Install Node.js 22.23.3
+    inputs:
+      version: 22.23.3
+      checkLatest: false
+
+  - script: npm ci
+    displayName: Install dependencies
+
+  - script: npm run validate
+    displayName: Validate LikeC4 model
+
+  - script: npm run format:check
+    displayName: Check LikeC4 formatting
+
+  - script: npm test
+    displayName: Run tests
+
+  - script: npm run offen -- --strikt
+    displayName: Check for open model values
+
+  - script: npm run build
+    displayName: Build static site

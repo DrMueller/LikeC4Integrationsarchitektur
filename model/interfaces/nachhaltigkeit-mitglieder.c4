@@ -1,0 +1,100 @@
+model {
+  callisto-contact -[sync]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-gateway 'Kontaktdaten auflösen' {
+    technology 'REST'
+    description 'The contact service resolves the profile associated with an identifier. If there is no match, it uses the external directory service as a fallback.'
+    metadata {
+      interface_id 'IF-0010'
+    }
+  }
+
+  drmuellers-cloud.tierproduktion-logistik.veldora-portal -[sync]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-gateway 'Authenticate staff and retrieve user data' {
+    technology 'REST'
+    description 'Das Account Integration Gateway stellt dem Service Portal einen Anmeldedienst bereit. Dieser unterstützt Anmeldung, Zugangswiederherstellung und Profildatenabfragen.'
+    metadata {
+      interface_id 'IF-0011'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next -[sync]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-gateway 'Verarbeitung an Integrationsgateway delegieren' {
+    technology 'REST'
+    description 'Account Next uses the account integration gateway to process and delegate workflows to the previous core system. The gateway reads and updates the account data store. To users, this appears as a direct call to Account Core.'
+    metadata {
+      interface_id 'IF-0013'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next -[sync]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-compliance 'Review-Modul aufrufen' {
+    technology 'REST'
+    metadata {
+      interface_id 'IF-0014'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[sync]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next 'Verify user identity and account status' {
+    technology 'REST'
+    description '''
+      During self-registration, the account user portal checks with the identity service whether a valid and active profile exists. For a valid profile, the portal receives the identifier and requests the profile ID from Account Next.
+      
+      The account user portal regularly checks whether profiles in assigned organizational units remain active.
+    '''
+    metadata {
+      interface_id 'IF-0015'
+    }
+  }
+
+  drmuellers-cloud.it-datenintegration.nexaris-data-flow -[DBZugriff]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-store 'Read contact and payment data' {
+    technology 'SQL'
+    metadata {
+      interface_id 'IF-0016'
+    }
+  }
+
+  drmuellers-cloud.it-datenintegration.nexaris-data-flow -[DBZugriff]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-store 'Read settlement records' {
+    technology 'SQL'
+    metadata {
+      interface_id 'IF-0017'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-compliance -[DBZugriff]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-store 'Review module reads core data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0018'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-next -[DBZugriff]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-store 'Next system directly accesses core data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0019'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-gateway -[DBZugriff]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-store 'Read and update core information' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0020'
+    }
+  }
+
+  drmuellers-cloud.betriebsservices.field-audit-sync -[DBZugriff]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-store 'Synchronize review and account data' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0021'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-core -[DBZugriff]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-store 'Auf Kerndaten zugreifen' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0059'
+    }
+  }
+
+  drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field -[DBZugriff]-> drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field-store 'Auf Portaldaten zugreifen' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0060'
+    }
+  }
+}

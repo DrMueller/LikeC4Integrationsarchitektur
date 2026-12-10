@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.nachhaltigkeit-mitglieder {
+    businessSystem montelis-compliance 'Account Review Module' {
+      metadata {
+        product_owner 'Sage Bennett'
+      }
+    }
+  }
+}

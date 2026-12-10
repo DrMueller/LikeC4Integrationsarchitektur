@@ -1,0 +1,5 @@
+model {
+  externalSystem nutrient-balance-service 'Planning Metrics API' {
+    #extern
+  }
+}

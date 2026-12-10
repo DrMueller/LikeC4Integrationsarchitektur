@@ -1,0 +1,7 @@
+{
+  "$schema": "https://likec4.dev/schemas/config.json",
+  "name": "drmuellers-cloud",
+  "title": "DrMuellers Cloud",
+  "implicitViews": true,
+  "exclude": ["**/node_modules/**", "test/fixtures/**"]
+}

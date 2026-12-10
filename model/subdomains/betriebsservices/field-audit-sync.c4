@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.betriebsservices {
+    integrationSystem field-audit-sync 'Review Data Sync' {
+      metadata {
+        product_owner 'Jamie Parker'
+      }
+    }
+  }
+}

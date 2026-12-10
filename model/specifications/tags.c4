@@ -1,0 +1,4 @@
+specification {
+  // System ausserhalb der eigenen Landschaft (Partner, Drittsystem)
+  tag extern { color gray }
+}

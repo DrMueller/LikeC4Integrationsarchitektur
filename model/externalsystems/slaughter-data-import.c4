@@ -1,0 +1,5 @@
+model {
+  externalSystem slaughter-data-import 'External Record Import' {
+    #extern
+  }
+}

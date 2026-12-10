@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.betriebsservices {
+    businessSystem verdalis-core 'Operations Core' {
+      metadata {
+        product_owner 'Casey Blake'
+      }
+    }
+  }
+}

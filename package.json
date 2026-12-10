@@ -1,0 +1,20 @@
+{
+  "name": "drmuellers-cloud",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npm run validate && npm run format:check && npm test && npm run offen",
+    "validate": "likec4 validate --max-warnings 0",
+    "format": "likec4 format",
+    "format:check": "likec4 format --check",
+    "test": "vitest run",
+    "katalog": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/katalog.ts",
+    "offen": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/offen.ts",
+    "start": "likec4 start",
+    "build": "likec4 build -o ./dist"
+  },
+  "devDependencies": {
+    "likec4": "1.61.1",
+    "vitest": "3.2.7"
+  }
+}

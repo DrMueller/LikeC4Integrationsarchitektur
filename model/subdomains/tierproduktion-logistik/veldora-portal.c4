@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.tierproduktion-logistik {
+    businessSystem veldora-portal 'Service Portal' {
+      metadata {
+        product_owner 'Reese Palmer'
+      }
+    }
+  }
+}

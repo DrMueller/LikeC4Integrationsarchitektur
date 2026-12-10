@@ -1,0 +1,5 @@
+global {
+  style extern_dashed element.tag = #extern {
+    border dashed
+  }
+}

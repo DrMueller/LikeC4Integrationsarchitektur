@@ -1,0 +1,5 @@
+model {
+  extend drmuellers-cloud {
+    subdomain zentrale-systeme 'Central Systems'
+  }
+}

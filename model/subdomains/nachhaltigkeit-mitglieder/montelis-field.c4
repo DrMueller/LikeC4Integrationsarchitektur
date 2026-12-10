@@ -1,0 +1,15 @@
+model {
+  extend drmuellers-cloud.nachhaltigkeit-mitglieder {
+    businessSystem montelis-field 'Account User Portal' {
+      metadata {
+        product_owner 'Kendall Stone'
+      }
+    }
+
+    datastore montelis-field-store 'Account Portal Data Store' {
+      metadata {
+        owner_system 'drmuellers-cloud.nachhaltigkeit-mitglieder.montelis-field'
+      }
+    }
+  }
+}

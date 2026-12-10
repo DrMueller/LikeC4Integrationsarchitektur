@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.it-datenintegration {
+    integrationSystem nexaris-reference-service 'Reference Data Service' {
+      metadata {
+        product_owner 'Emerson Blake'
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+model {
+  externalSystem slaughter-feed-west 'External Feed B (Playwright)' {
+    #extern
+  }
+}

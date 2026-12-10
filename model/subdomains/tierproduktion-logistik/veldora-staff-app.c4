@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.tierproduktion-logistik {
+    businessSystem veldora-staff-app 'Staff Workspace' {
+      metadata {
+        product_owner 'Cameron Wells'
+      }
+    }
+  }
+}

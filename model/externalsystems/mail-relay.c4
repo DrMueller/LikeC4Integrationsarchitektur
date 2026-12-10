@@ -1,0 +1,5 @@
+model {
+  externalSystem mail-relay 'Mail-Relais' {
+    #extern
+  }
+}

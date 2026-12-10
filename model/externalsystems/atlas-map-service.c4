@@ -1,0 +1,5 @@
+model {
+  externalSystem atlas-map-service 'Mapping Data API' {
+    #extern
+  }
+}

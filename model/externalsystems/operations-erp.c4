@@ -1,0 +1,5 @@
+model {
+  externalSystem operations-erp 'Operations Management System' {
+    #extern
+  }
+}

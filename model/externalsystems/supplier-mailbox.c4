@@ -1,0 +1,5 @@
+model {
+  externalSystem supplier-mailbox 'Externer Mailkontakt' {
+    #extern
+  }
+}

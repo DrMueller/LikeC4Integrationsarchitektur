@@ -1,0 +1,5 @@
+model {
+  externalSystem meat-standard-service 'Externer Prüfstandarddienst' {
+    #extern
+  }
+}

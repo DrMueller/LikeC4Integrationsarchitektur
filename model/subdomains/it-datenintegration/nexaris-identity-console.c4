@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.it-datenintegration {
+    supportingSystem nexaris-identity-console 'Identity Admin Console' {
+      metadata {
+        product_owner 'Avery Collins'
+      }
+    }
+  }
+}

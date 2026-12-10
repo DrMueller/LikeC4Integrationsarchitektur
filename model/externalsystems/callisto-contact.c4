@@ -1,0 +1,5 @@
+model {
+  externalSystem callisto-contact 'Contact Resolution Service' {
+    #extern
+  }
+}

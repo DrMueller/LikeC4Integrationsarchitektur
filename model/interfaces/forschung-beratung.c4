@@ -1,0 +1,24 @@
+model {
+  farm-data-feed -[sync]-> drmuellers-cloud.forschung-beratung.solvena-intake-api 'Submit external information' {
+    technology 'REST'
+    description 'An external source submits information to the intake API for later processing.'
+    metadata {
+      interface_id 'IF-0001'
+    }
+  }
+
+  solvena-research-partner -[sync]-> drmuellers-cloud.forschung-beratung.solvena-intake-api 'Retrieve information for further processing' {
+    technology 'REST'
+    description 'An external analysis service retrieves submitted information from the intake API for further processing.'
+    metadata {
+      interface_id 'IF-0002'
+    }
+  }
+
+  drmuellers-cloud.forschung-beratung.solvena-intake-api -[DBZugriff]-> drmuellers-cloud.forschung-beratung.solvena-data-store 'Auf den Intake-Datenspeicher zugreifen' {
+    technology 'Datenbank-Zugriff'
+    metadata {
+      interface_id 'IF-0057'
+    }
+  }
+}

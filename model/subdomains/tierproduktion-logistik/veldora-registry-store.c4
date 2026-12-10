@@ -1,0 +1,5 @@
+model {
+  extend drmuellers-cloud.tierproduktion-logistik {
+    datastore veldora-registry-store 'Directory Data Store'
+  }
+}

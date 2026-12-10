@@ -1,0 +1,5 @@
+model {
+  externalSystem faunus-labels-a 'Katalogdienst A' {
+    #extern
+  }
+}

@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.betriebsservices {
+    businessSystem legacy-core 'Operations Core (Previous)' {
+      metadata {
+        product_owner 'Morgan Lane'
+      }
+    }
+  }
+}

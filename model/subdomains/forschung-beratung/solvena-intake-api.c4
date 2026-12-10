@@ -1,0 +1,15 @@
+model {
+  extend drmuellers-cloud.forschung-beratung {
+    integrationSystem solvena-intake-api 'Intake API' {
+      metadata {
+        product_owner 'Jordan Reed'
+      }
+    }
+
+    datastore solvena-data-store 'Intake Data Store' {
+      metadata {
+        owner_system 'drmuellers-cloud.forschung-beratung.solvena-intake-api'
+      }
+    }
+  }
+}

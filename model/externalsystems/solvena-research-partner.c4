@@ -1,0 +1,5 @@
+model {
+  externalSystem solvena-research-partner 'Externer Analysedienst' {
+    #extern
+  }
+}

@@ -1,0 +1,8 @@
+model {
+  drmuellers-cloud.betriebsservices.verdalis-mobile -[sync]-> drmuellers-cloud.betriebsservices.legacy-core 'Mobile Workspace calls previous core' {
+    technology 'SOAP'
+    metadata {
+      interface_id 'IF-0035'
+    }
+  }
+}

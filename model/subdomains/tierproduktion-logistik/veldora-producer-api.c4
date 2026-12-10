@@ -1,0 +1,9 @@
+model {
+  extend drmuellers-cloud.tierproduktion-logistik {
+    integrationSystem veldora-producer-api 'Partner API' {
+      metadata {
+        product_owner 'Rowan Brooks'
+      }
+    }
+  }
+}
