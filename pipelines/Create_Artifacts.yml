@@ -4,8 +4,7 @@ pr: none
 resources:
   pipelines:
     - pipeline: ci
-      # TODO: Replace with the CI pipeline's exact Azure DevOps name.
-      source: '<CI_PIPELINE_NAME>'
+      source: '01-LikeC4Integrationsarchitektur-Continous-Integration'
       trigger:
         branches:
           include:

@@ -4,8 +4,7 @@ pr: none
 resources:
   pipelines:
     - pipeline: createArtifacts
-      # TODO: Replace with the exact Azure DevOps pipeline name.
-      source: '<CREATE_ARTIFACTS_PIPELINE_NAME>'
+      source: '02-LikeC4Integrationsarchitektur-Create-Artifacts'
       trigger:
         branches:
           include:
@@ -42,8 +41,7 @@ steps:
   - task: AzureCLI@2
     displayName: Provision or reconcile Static Web App with Terraform
     inputs:
-      # TODO: Set this to an Azure Resource Manager service connection using workload identity federation.
-      azureSubscription: '<AZURE_SERVICE_CONNECTION_NAME>'
+      azureSubscription: 'TerraformConnection2'
       scriptType: bash
       scriptLocation: inlineScript
       addSpnToEnvironment: true
