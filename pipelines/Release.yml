@@ -34,7 +34,7 @@ steps:
       provider: azurerm
       command: init
       workingDirectory: infra/terraform
-      backendServiceArm: TerraformConnectionNew
+      backendServiceArm: 'Pay-As-You-Go (91660754-3529-407f-8458-92759935fbf7)'
       backendAzureRmResourceGroupName: Matthias
       backendAzureRmStorageAccountName: terraformstuff
       backendAzureRmContainerName: terraformstuffblob
@@ -43,7 +43,7 @@ steps:
   - task: AzureCLI@2
     displayName: Import existing resources into Terraform state
     inputs:
-      azureSubscription: 'TerraformConnectionNew'
+      azureSubscription: 'Pay-As-You-Go (91660754-3529-407f-8458-92759935fbf7)'
       addSpnToEnvironment: true
       scriptType: bash
       scriptLocation: inlineScript
@@ -103,7 +103,7 @@ steps:
       provider: azurerm
       command: plan
       workingDirectory: infra/terraform
-      environmentServiceNameAzureRM: TerraformConnectionNew
+      environmentServiceNameAzureRM: 'Pay-As-You-Go (91660754-3529-407f-8458-92759935fbf7)'
       commandOptions: -input=false -out=tfplan
     env:
       TF_VAR_subscription_id: $(AZURE_SUBSCRIPTION_ID)
@@ -117,7 +117,7 @@ steps:
       provider: azurerm
       command: apply
       workingDirectory: infra/terraform
-      environmentServiceNameAzureRM: TerraformConnectionNew
+      environmentServiceNameAzureRM: 'Pay-As-You-Go (91660754-3529-407f-8458-92759935fbf7)'
       commandOptions: -input=false -auto-approve tfplan
     env:
       TF_VAR_subscription_id: $(AZURE_SUBSCRIPTION_ID)
@@ -128,7 +128,7 @@ steps:
   - task: AzureCLI@2
     displayName: Read Static Web App deployment token and hostname
     inputs:
-      azureSubscription: TerraformConnectionNew
+      azureSubscription: 'Pay-As-You-Go (91660754-3529-407f-8458-92759935fbf7)'
       scriptType: bash
       scriptLocation: inlineScript
       inlineScript: |
