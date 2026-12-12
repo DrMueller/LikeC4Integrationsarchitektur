@@ -1,3 +1,7 @@
 model {
-  landscape drmuellers-cloud 'DrMuellers Cloud'
+  landscape drmuellers-cloud 'DrMuellers Cloud' {
+    style {
+      icon @/M.png
+    }
+  }
 }

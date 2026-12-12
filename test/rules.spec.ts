@@ -9,6 +9,14 @@ test('Real model follows the conventions', async () => {
   expect(validateModel(model)).toEqual([])
 })
 
+test('Landscape uses the supplied brand icon', async () => {
+  const model = await (await LikeC4.fromWorkspace('.')).computedModel()
+  const landscape = [...model.elements()].find(element => element.id === 'drmuellers-cloud')
+
+  expect(landscape?.icon).not.toBeNull()
+  expect(landscape?.icon).toContain('M.png')
+})
+
 test('Published model uses the fictional landscape name and approved functional areas', async () => {
   const model = await (await LikeC4.fromWorkspace('.')).computedModel()
   const elements = [...model.elements()]

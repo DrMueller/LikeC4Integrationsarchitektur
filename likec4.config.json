@@ -2,6 +2,9 @@
   "$schema": "https://likec4.dev/schemas/config.json",
   "name": "drmuellers-cloud",
   "title": "DrMuellers Cloud",
+  "imageAliases": {
+    "@": "./assets"
+  },
   "implicitViews": true,
   "exclude": ["**/node_modules/**", "test/fixtures/**"]
 }
