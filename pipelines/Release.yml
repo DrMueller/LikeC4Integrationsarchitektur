@@ -34,7 +34,7 @@ steps:
       provider: azurerm
       command: init
       workingDirectory: infra/terraform
-      backendServiceArm: TerraformConnection2
+      backendServiceArm: TerraformConnectionNew
       backendAzureRmResourceGroupName: Matthias
       backendAzureRmStorageAccountName: terraformstuff
       backendAzureRmContainerName: terraformstuffblob
@@ -43,7 +43,7 @@ steps:
   - task: AzureCLI@2
     displayName: Import existing resources into Terraform state
     inputs:
-      azureSubscription: 'TerraformConnection2'
+      azureSubscription: 'TerraformConnectionNew'
       addSpnToEnvironment: true
       scriptType: bash
       scriptLocation: inlineScript
@@ -103,7 +103,7 @@ steps:
       provider: azurerm
       command: plan
       workingDirectory: infra/terraform
-      environmentServiceNameAzureRM: TerraformConnection2
+      environmentServiceNameAzureRM: TerraformConnectionNew
       commandOptions: -input=false -out=tfplan
     env:
       TF_VAR_subscription_id: $(AZURE_SUBSCRIPTION_ID)
@@ -117,7 +117,7 @@ steps:
       provider: azurerm
       command: apply
       workingDirectory: infra/terraform
-      environmentServiceNameAzureRM: TerraformConnection2
+      environmentServiceNameAzureRM: TerraformConnectionNew
       commandOptions: -input=false -auto-approve tfplan
     env:
       TF_VAR_subscription_id: $(AZURE_SUBSCRIPTION_ID)
@@ -128,7 +128,7 @@ steps:
   - task: AzureCLI@2
     displayName: Read Static Web App deployment token and hostname
     inputs:
-      azureSubscription: TerraformConnection2
+      azureSubscription: TerraformConnectionNew
       scriptType: bash
       scriptLocation: inlineScript
       inlineScript: |
