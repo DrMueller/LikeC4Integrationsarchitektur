@@ -1,0 +1,81 @@
+trigger: none
+pr: none
+
+resources:
+  pipelines:
+    - pipeline: modelCi
+      source: '01-LikeC4Integrationsarchitektur-Continous-Integration'
+      trigger:
+        branches:
+          include:
+            - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  azureServiceConnection: 'Pay-As-You-Go (91660754-3529-407f-8458-92759935fbf7)'
+  appServiceName: 'DrMuellersLikeC4ArchitectureMcp'
+  appServiceResourceGroup: 'Matthias'
+
+steps:
+  - checkout: self
+
+  - script: |
+      test "$(Build.SourceVersion)" = "$(resources.pipeline.modelCi.sourceVersion)"
+    displayName: Check out the exact model-validated revision
+
+  - task: UseNode@1
+    displayName: Install Node.js 22.23.3
+    inputs:
+      version: 22.23.3
+      checkLatest: false
+
+  - script: npm ci
+    workingDirectory: mcp-host
+    displayName: Install MCP host dependencies
+
+  - script: npm test
+    workingDirectory: mcp-host
+    displayName: Test MCP host
+
+  - script: node mcp-host/scripts/package.mjs
+    displayName: Package MCP host and validated model
+    env:
+      MCP_PACKAGE_OUTPUT: '$(Build.ArtifactStagingDirectory)/mcp-package'
+      MCP_SOURCE_REVISION: '$(resources.pipeline.modelCi.sourceVersion)'
+
+  - task: ArchiveFiles@2
+    displayName: Create App Service deployment package
+    inputs:
+      rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/mcp-package'
+      includeRootFolder: false
+      archiveType: zip
+      archiveFile: '$(Build.ArtifactStagingDirectory)/likec4-mcp-$(resources.pipeline.modelCi.sourceVersion).zip'
+      replaceExistingArchive: true
+
+  - task: AzureCLI@2
+    displayName: Configure Node.js 22 runtime and startup
+    inputs:
+      azureSubscription: '$(azureServiceConnection)'
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        az webapp config appsettings set \
+          --resource-group "$(appServiceResourceGroup)" \
+          --name "$(appServiceName)" \
+          --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false
+        az webapp config set \
+          --resource-group "$(appServiceResourceGroup)" \
+          --name "$(appServiceName)" \
+          --runtime NODE:22-lts \
+          --startup-file "npm --prefix mcp-host start"
+
+  - task: AzureWebApp@1
+    displayName: Deploy LikeC4 MCP to Azure App Service
+    inputs:
+      azureSubscription: '$(azureServiceConnection)'
+      appType: webAppLinux
+      appName: '$(appServiceName)'
+      package: '$(Build.ArtifactStagingDirectory)/likec4-mcp-$(resources.pipeline.modelCi.sourceVersion).zip'
+      deploymentMethod: zipDeploy

@@ -7,7 +7,7 @@
     "validate": "likec4 validate --max-warnings 0",
     "format": "likec4 format",
     "format:check": "likec4 format --check",
-    "test": "vitest run",
+    "test": "vitest run --dir test",
     "katalog": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/katalog.ts",
     "offen": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/offen.ts",
     "start": "likec4 start",

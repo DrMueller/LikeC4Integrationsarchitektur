@@ -21,6 +21,8 @@ npm run build         # statische Website nach ./dist
 
 `npm run check` bricht bei einem Fehler von `validate`, `format:check` oder `test` ab. Offene Angaben (`offen`) brechen den Lauf **nicht** ab: sie werden aufgelistet, dazu eine Auswertung des OFFEN-Anteils je Subdomain und Feld, damit ein offener Punkt den grünen Abschluss nicht verhindert, aber sichtbar bleibt. Vor dem Merge gilt `npm run offen -- --strikt`.
 
+Der optionale gehostete MCP-Zugriff auf das Modell ist separat unter [`mcp-host/`](mcp-host/README.md) dokumentiert und wird unabhängig von der statischen Website bereitgestellt.
+
 Die VS-Code-Extension «LikeC4» zeigt eine Live-Vorschau der `.c4`-Dateien.
 
 ## Was wohin gehört

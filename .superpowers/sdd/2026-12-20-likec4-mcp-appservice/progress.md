@@ -1,0 +1,21 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-12-20-likec4-mcp-appservice.md
+
+- Workspace: current checkout on `main`, explicitly approved by user.
+- Baseline: `npm test` passed (37 tests); Node runtime is v23.7.0.
+- Pre-flight: Task 1 produces `createProxyServer({ apiKey, upstreamUrl, maxRequestBytes })`; Task 2 consumes it. Interface matches the approved spec. Task 3 packaging and Task 4 docs consume no overlapping implementation interfaces.
+- Ruling: Execute directly on `main` — user explicitly requested this instead of an isolated worktree — cost if wrong: in-progress changes share the active branch/worktree.
+- Ruling: Worktree helper scripts under the external skills directory are inaccessible under current tool permissions; track task progress in this ledger and validate with the commands from the plan instead — cost if wrong: helper-managed briefs/test logs will not be generated.
+- Task 1: complete (tests: `node --test mcp-host/test/proxy.test.js` -> 8 passed).
+- Task 1: Ruling: MCP method denials use HTTP 403 with a small non-sensitive body rather than forwarding to the upstream — the API denies access before tool execution; cost if wrong: an MCP client may report an HTTP transport error instead of a protocol-level tool error.
+- Task 2: complete (tests: `node --test mcp-host/test/server.test.js` -> 4 passed).
+- Task 2: Ruling: Include `preview-view` in the read-only MCP tool allowlist because it renders supplied DSL without persisting changes — preserves a useful safe preview capability; cost if wrong: callers can consume extra CPU by submitting large/complex preview input.
+- Task 3: complete (tests: `node --test mcp-host/test/package.test.js` -> 1 passed; package test invokes locked production dependency install and validates inclusion/exclusions and pipeline source pinning).
+- Task 3: Ruling: Use `@likec4/mcp` 1.61.1 CLI entry point to launch the MCP subprocess; `likec4` alone does not publish an executable `likec4 mcp` bin in the isolated runtime package — cost if wrong: package dependency/layout changes may require updating the explicit entry-point path.
+- Task 3: Ruling: Pipeline deployment target and service connection/resource group remain explicit replacement variables rather than guessed Azure resources — no existing MCP App Service is provisioned in the repository; cost if wrong: pipeline requires environment-specific setup before it can deploy.
+- Task 4: complete (tests: `node --test mcp-host/test/*.test.js` -> 20 passed; `npm run check` -> validation/format 80 files, existing tests 37 passed, no open values; `npm run build` -> succeeded with existing large-chunk warning).
+- Task 4: Ruling: Scope root Vitest to `test/` via `vitest run --dir test` so the dedicated Node `node:test` files in `mcp-host/test` are not picked up as empty Vitest suites — preserves the two test runners' separate roles; cost if wrong: any future Vitest suites outside root `test/` will need to be added to the command intentionally.
+- Task 4: Ruling: Exclude local package scripts/tests and production node_modules from the deployment ZIP; package only required host runtime files and model inputs, then install pinned production dependencies — minimizes artifact contents; cost if wrong: host runtime adds a new source file that must be added explicitly to packaging.
+- Final review: Major stale representation headers on transformed `tools/list` SSE fixed — `removes stale representation headers from filtered SSE responses` RED→GREEN; complete MCP suite 22/22.
+- Final review: Child-exit startup race fixed — `does not open the public listener if the child exits as readiness completes` RED→GREEN; complete MCP suite 22/22.
+- Final validation after review fixes: `npm run check` passed; `npm run build` passed with pre-existing large-chunk warning; `node --test mcp-host/test/*.test.js` passed (22/22); `git diff --check` passed.
+- Final review: no unresolved Critical or Major findings. Remaining deployment setup: replace Azure pipeline placeholders, provision App Service and `MCP_API_KEY`, then run hosted Azure smoke tests.
