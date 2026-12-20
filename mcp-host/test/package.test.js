@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict'
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { packageHost } from '../scripts/package.mjs'
+
+const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
 test('packages runtime files and model from the same revision without development data', async () => {
   const outputDirectory = await mkdtemp(join(tmpdir(), 'likec4-mcp-package-'))
   try {
     await packageHost({
-      rootDirectory: resolve(process.cwd()),
+      rootDirectory: repositoryRoot,
       outputDirectory,
       revision: 'validated-commit',
     })
@@ -36,7 +39,7 @@ test('packages runtime files and model from the same revision without developmen
     assert.ok(!files.includes('dist/index.html'))
     assert.equal(JSON.parse(await readFile(join(outputDirectory, 'mcp-host/revision.json'), 'utf8')).revision, 'validated-commit')
 
-    const deploymentPipeline = await readFile(join(process.cwd(), 'pipelines/Mcp_AppService.yml'), 'utf8')
+    const deploymentPipeline = await readFile(join(repositoryRoot, 'pipelines/Mcp_AppService.yml'), 'utf8')
     assert.match(deploymentPipeline, /resources\.pipeline\.modelCi\.sourceCommit/)
     assert.doesNotMatch(deploymentPipeline, /resources\.pipeline\.modelCi\.sourceVersion/)
     assert.match(deploymentPipeline, /model-validated revision/)
@@ -51,7 +54,7 @@ test('packages runtime files and model from the same revision without developmen
 
 test('refuses to delete an output directory inside the source workspace', async () => {
   await assert.rejects(
-    packageHost({ rootDirectory: process.cwd(), outputDirectory: join(process.cwd(), 'output'), revision: 'sha' }),
+    packageHost({ rootDirectory: repositoryRoot, outputDirectory: join(repositoryRoot, 'output'), revision: 'sha' }),
     /outside the source workspace/,
   )
 })

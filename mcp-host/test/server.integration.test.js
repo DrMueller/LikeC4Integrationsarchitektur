@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
+import { fileURLToPath } from 'node:url'
+import { dirname, resolve } from 'node:path'
 import { after, test } from 'node:test'
 import { startHost } from '../src/server.js'
 
 let host
+const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
 after(async () => host?.close())
 
@@ -12,7 +15,7 @@ test('serves the real LikeC4 MCP through the authenticated read-only proxy', asy
   const childPort = await getAvailablePort()
   host = await startHost({
     env: { ...process.env, MCP_API_KEY: 'integration-test-key', PORT: '0', LIKEC4_PORT: String(childPort) },
-    rootDirectory: process.cwd(),
+    rootDirectory: repositoryRoot,
     readinessTimeoutMs: 30_000,
     hostName: '127.0.0.1',
   })
