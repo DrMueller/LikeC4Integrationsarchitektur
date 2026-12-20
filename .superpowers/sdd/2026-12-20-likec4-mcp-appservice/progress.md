@@ -19,3 +19,4 @@
 - Final review: Child-exit startup race fixed — `does not open the public listener if the child exits as readiness completes` RED→GREEN; complete MCP suite 22/22.
 - Final validation after review fixes: `npm run check` passed; `npm run build` passed with pre-existing large-chunk warning; `node --test mcp-host/test/*.test.js` passed (22/22); `git diff --check` passed.
 - Final review: no unresolved Critical or Major findings. Remaining deployment setup: replace Azure pipeline placeholders, provision App Service and `MCP_API_KEY`, then run hosted Azure smoke tests.
+- Follow-up fix: Azure Pipelines exposes pipeline resource commit as `sourceCommit`, not `sourceVersion`; replace every YAML reference and compare it to `Build.SourceVersion`. Regression assertion now verifies `sourceVersion` is absent. `node --test mcp-host/test/*.test.js` passes 22/22.

@@ -22,7 +22,7 @@ steps:
   - checkout: self
 
   - script: |
-      test "$(Build.SourceVersion)" = "$(resources.pipeline.modelCi.sourceVersion)"
+      test "$(Build.SourceVersion)" = "$(resources.pipeline.modelCi.sourceCommit)"
     displayName: Check out the exact model-validated revision
 
   - task: UseNode@1
@@ -43,7 +43,7 @@ steps:
     displayName: Package MCP host and validated model
     env:
       MCP_PACKAGE_OUTPUT: '$(Build.ArtifactStagingDirectory)/mcp-package'
-      MCP_SOURCE_REVISION: '$(resources.pipeline.modelCi.sourceVersion)'
+      MCP_SOURCE_REVISION: '$(resources.pipeline.modelCi.sourceCommit)'
 
   - task: ArchiveFiles@2
     displayName: Create App Service deployment package
@@ -51,7 +51,7 @@ steps:
       rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/mcp-package'
       includeRootFolder: false
       archiveType: zip
-      archiveFile: '$(Build.ArtifactStagingDirectory)/likec4-mcp-$(resources.pipeline.modelCi.sourceVersion).zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/likec4-mcp-$(resources.pipeline.modelCi.sourceCommit).zip'
       replaceExistingArchive: true
 
   - task: AzureCLI@2
@@ -77,5 +77,5 @@ steps:
       azureSubscription: '$(azureServiceConnection)'
       appType: webAppLinux
       appName: '$(appServiceName)'
-      package: '$(Build.ArtifactStagingDirectory)/likec4-mcp-$(resources.pipeline.modelCi.sourceVersion).zip'
+      package: '$(Build.ArtifactStagingDirectory)/likec4-mcp-$(resources.pipeline.modelCi.sourceCommit).zip'
       deploymentMethod: zipDeploy

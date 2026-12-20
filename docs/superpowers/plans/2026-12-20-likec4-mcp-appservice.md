@@ -78,14 +78,14 @@
 - Modify: `mcp-host/package.json` and lockfile only if packaging scripts are needed
 
 **Interfaces:**
-- Consumes a successful model CI pipeline resource and its exact `sourceVersion`.
+- Consumes a successful model CI pipeline resource and its exact `sourceCommit` metadata.
 - Produces an App Service deployment ZIP containing the host, production dependencies, root `likec4.config.json`, `model/`, `views/`, and referenced `assets/`.
 - Uses an externally configured Azure DevOps service connection and App Service name; no subscription-specific values or credentials are committed.
 
 - [ ] **Step 1: Write packaging assertions** (or a script-level test) verifying the package contains the host entry point, production LikeC4 dependency, root LikeC4 configuration, model, views, and assets, and excludes `node_modules` from the repository root, tests/fixtures, `.git`, secrets, and `dist/`.
 - [ ] **Step 2: Run the packaging test** and verify it fails before the packaging implementation exists.
 - [ ] **Step 3: Implement package assembly** so all runtime code and model sources come from the same validated CI revision. Preserve a revision manifest in the package for deployment traceability and rollback.
-- [ ] **Step 4: Add a separate MCP pipeline** triggered by the successful model CI pipeline. Check out the exact `sourceVersion` from the pipeline resource, build/test the host, package it, and deploy to a Linux Node.js App Service using the configured service connection. Set the supported Node.js 22 runtime and startup command. Keep the existing Static Web Apps pipeline files and artifacts unchanged.
+- [ ] **Step 4: Add a separate MCP pipeline** triggered by the successful model CI pipeline. Verify `Build.SourceVersion` matches `resources.pipeline.modelCi.sourceCommit`, build/test the host, package it, and deploy to a Linux Node.js App Service using the configured service connection. Set the supported Node.js 22 runtime and startup command. Keep the existing Static Web Apps pipeline files and artifacts unchanged.
 - [ ] **Step 5: Review the pipeline statically** for exact-revision checkout, no inline secrets, independent App Service deployment, and no edits to the existing static-site pipeline behavior.
 
 ### Task 4: Host Operations Documentation and End-to-End Validation
