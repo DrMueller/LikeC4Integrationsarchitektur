@@ -50,7 +50,7 @@ test('packages runtime files and model from the same revision without developmen
     assert.ok(!files.includes('dist/index.html'))
     assert.equal(JSON.parse(await readFile(join(outputDirectory, 'mcp-host/revision.json'), 'utf8')).revision, 'validated-commit')
 
-    const deploymentPipeline = await readFile(join(repositoryRoot, 'pipelines/Mcp_AppService.yml'), 'utf8')
+    const deploymentPipeline = await readFile(join(repositoryRoot, 'pipelines/Release_MCP.yml'), 'utf8')
     assert.match(deploymentPipeline, /resources\.pipeline\.modelCi\.sourceCommit/)
     assert.doesNotMatch(deploymentPipeline, /resources\.pipeline\.modelCi\.sourceVersion/)
     assert.match(deploymentPipeline, /model-validated revision/)
