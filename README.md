@@ -6,7 +6,8 @@ Fiktives LikeC4-Architekturbeispiel mit einem optional gehosteten, schreibgesch�
 
 - [`models/`](models/README.md): LikeC4-Modell, Sichten, Modelltests und Modellscripts. Es ist ein eigenständiges npm-Projekt; es gibt kein npm-Projekt im Repository-Root.
 - [`sources/mcp-host/`](sources/mcp-host/README.md): eigenständiger Node.js-Host mit API-Key-geschütztem LikeC4-MCP-Proxy.
-- [`pipelines/`](pipelines/): Azure-Pipelines und Terraform-Konfiguration für die statische Website und den MCP-App-Service.
+- Site-Pipelines: [`models/pipelines/`](models/pipelines/).
+- MCP-Pipelines: [`sources/mcp-host/pipelines/`](sources/mcp-host/pipelines/).
 
 ## Prüfen und bauen
 
@@ -24,4 +25,9 @@ npm --prefix sources/mcp-host test
 
 `npm start` funktioniert nur im Verzeichnis `models/`; vom Repository-Root aus muss es mit `--prefix models` aufgerufen werden, da es dort absichtlich keine `package.json` gibt.
 
-Die statische Website wird aus `models/dist/` gebaut und weiterhin separat nach Azure Static Web Apps veröffentlicht. Der MCP-App-Service nutzt ein separates Paket, das Modell und Host aus demselben validierten Commit zusammenstellt.
+## Pipelines
+
+- Site: `Continous_Integration_Site` → `Create_Artifacts_Site` → `Release_Site`.
+- MCP: `Continous_Integration_Site` → `Continous_Integration_Mcp` → `Create_Artifacts_Mcp` → `Release_Mcp`.
+
+Site und MCP verwenden jeweils eigene CI-, Artefakt- und Release-Pipelines. Die MCP-CI startet nach erfolgreicher Modell-CI. Artefakt- und Release-Pipelines bleiben an den jeweiligen validierten Commit gebunden.

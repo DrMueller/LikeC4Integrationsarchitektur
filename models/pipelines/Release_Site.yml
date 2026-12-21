@@ -4,7 +4,7 @@ pr: none
 resources:
   pipelines:
     - pipeline: createArtifacts
-      source: '02-LikeC4Integrationsarchitektur-Create-Artifacts'
+      source: Create_Artifacts_Site
       trigger:
         branches:
           include:

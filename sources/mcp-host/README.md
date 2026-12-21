@@ -26,7 +26,7 @@ The API key is shared access, not user identity. Anyone holding it can read the 
 
 ## Deployment
 
-`pipelines/Mcp_AppService.yml` is separate from the Static Web Apps pipelines. It runs after the successful model CI pipeline, checks out that pipeline run's exact validated commit, installs and tests the MCP host, packages the host from `sources/mcp-host/` plus the model project from `models/`, and deploys a revision-stamped ZIP. The package includes `revision.json` for traceability. In the ZIP, LikeC4 configuration/model/views/assets stay at the ZIP root and the host remains under `mcp-host/`, so the startup command is unchanged. Redeploy a previously built package to roll back.
+The MCP pipelines live in `sources/mcp-host/pipelines/`. The chain is `Continous_Integration_Site` → `Continous_Integration_Mcp` → `Create_Artifacts_Mcp` → `Release_Mcp`. MCP CI runs after successful Site model CI, checks out the same commit, and runs the MCP-host tests. Artifact creation packages the host from `sources/mcp-host/` plus the model project from `models/`, installs production dependencies into the package, and publishes `drmuellers-cloud-mcp` as a revision-stamped ZIP. The package includes `revision.json` for traceability. In the ZIP, LikeC4 configuration/model/views/assets stay at the ZIP root and the host remains under `mcp-host/`, so the startup command is unchanged. Release downloads and deploys that artifact without rebuilding it.
 
 App Service must not enable remote build for this package because the deployment artifact includes the production dependencies. The pipeline configures `SCM_DO_BUILD_DURING_DEPLOYMENT=false`.
 

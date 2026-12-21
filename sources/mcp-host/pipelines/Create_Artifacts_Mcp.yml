@@ -1,0 +1,49 @@
+trigger: none
+pr: none
+
+resources:
+  pipelines:
+    - pipeline: mcpCi
+      source: Continous_Integration_Mcp
+      trigger:
+        branches:
+          include:
+            - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+
+  - script: test "$(Build.SourceVersion)" = "$(resources.pipeline.mcpCi.sourceCommit)"
+    displayName: Check out the exact MCP-validated revision
+
+  - task: UseNode@1
+    displayName: Install Node.js 22.23.3
+    inputs:
+      version: 22.23.3
+      checkLatest: false
+
+  - script: node sources/mcp-host/scripts/package.mjs
+    displayName: Package MCP host and validated model
+    workingDirectory: $(Build.SourcesDirectory)
+    env:
+      MCP_PACKAGE_OUTPUT: '$(Build.ArtifactStagingDirectory)/mcp-package'
+      MCP_SOURCE_REVISION: '$(resources.pipeline.mcpCi.sourceCommit)'
+
+  - task: ArchiveFiles@2
+    displayName: Create App Service deployment package
+    inputs:
+      rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/mcp-package'
+      includeRootFolder: false
+      archiveType: zip
+      archiveFile: '$(Build.ArtifactStagingDirectory)/likec4-mcp-$(resources.pipeline.mcpCi.sourceCommit).zip'
+      replaceExistingArchive: true
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish MCP deployment package
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)/likec4-mcp-$(resources.pipeline.mcpCi.sourceCommit).zip'
+      artifact: drmuellers-cloud-mcp
+      publishLocation: pipeline

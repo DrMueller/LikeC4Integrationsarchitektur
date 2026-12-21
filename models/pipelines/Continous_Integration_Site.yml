@@ -34,7 +34,3 @@ steps:
   - script: npm run offen -- --strikt
     workingDirectory: $(Build.SourcesDirectory)/models
     displayName: Check for open model values
-
-  - script: npm run build
-    workingDirectory: $(Build.SourcesDirectory)/models
-    displayName: Build static site

@@ -50,17 +50,15 @@ test('packages runtime files and model from the same revision without developmen
     assert.ok(!files.includes('dist/index.html'))
     assert.equal(JSON.parse(await readFile(join(outputDirectory, 'mcp-host/revision.json'), 'utf8')).revision, 'validated-commit')
 
-    const deploymentPipeline = await readFile(join(repositoryRoot, 'pipelines/Release_MCP.yml'), 'utf8')
-    assert.match(deploymentPipeline, /resources\.pipeline\.modelCi\.sourceCommit/)
-    assert.doesNotMatch(deploymentPipeline, /resources\.pipeline\.modelCi\.sourceVersion/)
-    assert.match(deploymentPipeline, /model-validated revision/)
-    assert.match(deploymentPipeline, /Build\.SourceVersion/)
-    assert.match(deploymentPipeline, /MCP_PACKAGE_OUTPUT/)
-    assert.match(deploymentPipeline, /MCP_SOURCE_REVISION/)
-    assert.match(deploymentPipeline, /node sources\/mcp-host\/scripts\/package\.mjs/)
-    assert.match(deploymentPipeline, /workingDirectory: \$\(Build\.SourcesDirectory\)\/sources\/mcp-host/)
-    assert.match(deploymentPipeline, /workingDirectory: \$\(Build\.SourcesDirectory\)/)
-    assert.match(deploymentPipeline, /AzureWebApp@1/)
+    const artifactPipeline = await readFile(join(repositoryRoot, 'sources/mcp-host/pipelines/Create_Artifacts_Mcp.yml'), 'utf8')
+    assert.match(artifactPipeline, /source: Continous_Integration_Mcp/)
+    assert.match(artifactPipeline, /resources\.pipeline\.mcpCi\.sourceCommit/)
+    assert.match(artifactPipeline, /Build\.SourceVersion/)
+    assert.match(artifactPipeline, /MCP_PACKAGE_OUTPUT/)
+    assert.match(artifactPipeline, /MCP_SOURCE_REVISION/)
+    assert.match(artifactPipeline, /node sources\/mcp-host\/scripts\/package\.mjs/)
+    assert.match(artifactPipeline, /artifact: drmuellers-cloud-mcp/)
+    assert.doesNotMatch(artifactPipeline, /npm ci|npm test|AzureWebApp@1/)
   } finally {
     await rm(outputDirectory, { recursive: true, force: true })
   }
@@ -89,6 +87,28 @@ test('refuses to delete an output directory inside the source workspace', async 
     packageHost({ rootDirectory: repositoryRoot, outputDirectory: join(repositoryRoot, 'output'), revision: 'sha' }),
     /outside the source workspace/,
   )
+})
+
+test('MCP CI is triggered by successful Site CI and runs only MCP tests', async () => {
+  const ci = await readFile(join(repositoryRoot, 'sources/mcp-host/pipelines/Continous_Integration_Mcp.yml'), 'utf8')
+
+  assert.match(ci, /source: Continous_Integration_Site/)
+  assert.match(ci, /resources\.pipeline\.modelCi\.sourceCommit/)
+  assert.match(ci, /Build\.SourceVersion/)
+  assert.match(ci, /workingDirectory: \$\(Build\.SourcesDirectory\)\/sources\/mcp-host/)
+  assert.match(ci, /npm test/)
+  assert.doesNotMatch(ci, /npm run validate|npm run build/)
+})
+
+test('MCP release downloads and deploys the triggering MCP artifact without rebuilding', async () => {
+  const release = await readFile(join(repositoryRoot, 'sources/mcp-host/pipelines/Release_Mcp.yml'), 'utf8')
+
+  assert.match(release, /source: Create_Artifacts_Mcp/)
+  assert.match(release, /download: createArtifactsMcp/)
+  assert.match(release, /artifact: drmuellers-cloud-mcp/)
+  assert.match(release, /likec4-mcp-\*\.zip/)
+  assert.match(release, /AzureWebApp@1/)
+  assert.doesNotMatch(release, /checkout: self|npm ci|npm test|package\.mjs/)
 })
 
 async function listFiles(directory, prefix = '') {

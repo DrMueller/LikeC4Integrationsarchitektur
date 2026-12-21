@@ -1,0 +1,58 @@
+trigger: none
+pr: none
+
+resources:
+  pipelines:
+    - pipeline: createArtifactsMcp
+      source: Create_Artifacts_Mcp
+      trigger:
+        branches:
+          include:
+            - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  azureServiceConnection: 'Pay-As-You-Go (91660754-3529-407f-8458-92759935fbf7)'
+  appServiceName: 'DrMuellersLikeC4ArchitectureMcp'
+  appServiceResourceGroup: 'Matthias'
+
+steps:
+  - download: createArtifactsMcp
+    artifact: drmuellers-cloud-mcp
+    displayName: Download MCP deployment artifact
+
+  - task: ExtractFiles@1
+    displayName: Extract MCP deployment ZIP
+    inputs:
+      archiveFilePatterns: '$(Pipeline.Workspace)/createArtifactsMcp/drmuellers-cloud-mcp/likec4-mcp-*.zip'
+      destinationFolder: '$(Pipeline.Workspace)/mcp-package'
+      cleanDestinationFolder: true
+      overwriteExistingFiles: true
+
+  - task: AzureCLI@2
+    displayName: Configure Node.js 22 runtime and startup
+    inputs:
+      azureSubscription: '$(azureServiceConnection)'
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        az webapp config appsettings set \
+          --resource-group "$(appServiceResourceGroup)" \
+          --name "$(appServiceName)" \
+          --settings SCM_DO_BUILD_DURING_DEPLOYMENT=false
+        az webapp config set \
+          --resource-group "$(appServiceResourceGroup)" \
+          --name "$(appServiceName)" \
+          --runtime NODE:22-lts \
+          --startup-file "npm --prefix mcp-host start"
+
+  - task: AzureWebApp@1
+    displayName: Deploy LikeC4 MCP to Azure App Service
+    inputs:
+      azureSubscription: '$(azureServiceConnection)'
+      appType: webAppLinux
+      appName: '$(appServiceName)'
+      package: '$(Pipeline.Workspace)/mcp-package'
+      deploymentMethod: zipDeploy
