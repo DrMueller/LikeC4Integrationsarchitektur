@@ -45,6 +45,7 @@ test('finds the model beside a source checkout and at a packaged workspace root'
 })
 
 test('spawns LikeC4 for the repository root and waits for readiness before listening', async () => {
+  const rootDirectory = resolve(tmpdir(), 'source', 'sources', 'mcp-host')
   let releaseReadiness
   const readiness = new Promise(resolve => { releaseReadiness = resolve })
   let spawnOptions
@@ -55,7 +56,7 @@ test('spawns LikeC4 for the repository root and waits for readiness before liste
   let hostStarted = false
   const hostPromise = startHost({
     env: { MCP_API_KEY: 'test-key', PORT: '0', LIKEC4_PORT: '33336' },
-    rootDirectory: findWorkspace('C:/source/sources/mcp-host'),
+    rootDirectory: findWorkspace(rootDirectory),
     spawnImpl: (command, args, options) => {
       spawnExecutable = command
       spawnCommand = command
@@ -85,7 +86,7 @@ test('spawns LikeC4 for the repository root and waits for readiness before liste
   assert.equal(spawnExecutable, process.execPath)
   assert.notEqual(spawnOptions.shell, true)
   assert.match(spawnArguments[0], /sources[\\/]mcp-host[\\/]node_modules[\\/]@likec4[\\/]mcp[\\/]bin[\\/]likec4-mcp\.mjs$/)
-  assert.match(spawnArguments.join(' ').replaceAll('\\', '/'), /--http --port 33336 C:\/source\/sources\/mcp-host$/)
+  assert.deepEqual(spawnArguments.slice(1), ['--http', '--port', '33336', rootDirectory])
   assert.equal(spawnEnvironment.MCP_API_KEY, undefined)
   assert.equal(host.server.listening, true)
   assert.equal(host.server.address().port > 0, true)
