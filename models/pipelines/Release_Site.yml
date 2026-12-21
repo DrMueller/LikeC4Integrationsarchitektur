@@ -4,7 +4,7 @@ pr: none
 resources:
   pipelines:
     - pipeline: createArtifacts
-      source: Create_Artifacts_Site
+      source: 02-Create-Artifacts-Site
       trigger:
         branches:
           include:

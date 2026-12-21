@@ -4,7 +4,7 @@ pr: none
 resources:
   pipelines:
     - pipeline: modelCi
-      source: Continous_Integration_Site
+      source: 01-Continous-Integration-Site
       trigger:
         branches:
           include:

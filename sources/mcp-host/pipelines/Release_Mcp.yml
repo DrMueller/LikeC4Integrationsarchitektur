@@ -4,7 +4,7 @@ pr: none
 resources:
   pipelines:
     - pipeline: createArtifactsMcp
-      source: Create_Artifacts_Mcp
+      source: 02-Create-Artifacts-MCP
       trigger:
         branches:
           include:
