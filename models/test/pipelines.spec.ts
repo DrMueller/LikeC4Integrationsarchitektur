@@ -15,7 +15,7 @@ test('Site CI and artifact pipelines only own the Site build and artifact', () =
   expect(ci).toContain('npm run offen -- --strikt')
   expect(ci).not.toContain('npm run build')
   expect(ci).not.toContain('mcp-host')
-  expect(artifacts).toContain('source: Continous_Integration_Site')
+  expect(artifacts).toContain('source: 01-Continous-Integration-Site')
   expect(artifacts).toContain('workingDirectory: $(Build.SourcesDirectory)/models')
   expect(artifacts).toContain('$(Build.SourcesDirectory)/models/dist')
   expect(artifacts).toContain('artifact: drmuellers-cloud-site')
@@ -25,7 +25,7 @@ test('Site CI and artifact pipelines only own the Site build and artifact', () =
 test('Site release consumes the Site artifact pipeline output', () => {
   const release = readFileSync(join(repositoryRoot, 'models/pipelines/Release_Site.yml'), 'utf8')
 
-  expect(release).toContain('source: Create_Artifacts_Site')
+  expect(release).toContain('source: 02-Create-Artifacts-Site')
   expect(release).toContain('artifact: drmuellers-cloud-site')
   expect(release).toContain('download: createArtifacts')
   expect(release).toContain('AzureStaticWebApp@0')
@@ -34,7 +34,7 @@ test('Site release consumes the Site artifact pipeline output', () => {
 test('MCP CI runs MCP checks after the Site CI validates the same commit', () => {
   const ci = readFileSync(join(repositoryRoot, 'sources/mcp-host/pipelines/Continous_Integration_Mcp.yml'), 'utf8')
 
-  expect(ci).toContain('source: Continous_Integration_Site')
+  expect(ci).toContain('source: 01-Continous-Integration-Site')
   expect(ci).toContain('- main')
   expect(ci).toContain('resources.pipeline.modelCi.sourceCommit')
   expect(ci).toContain('$(Build.SourceVersion)')
@@ -49,7 +49,7 @@ test('MCP CI runs MCP checks after the Site CI validates the same commit', () =>
 test('MCP artifact pipeline packages the exact MCP CI revision', () => {
   const artifacts = readFileSync(join(repositoryRoot, 'sources/mcp-host/pipelines/Create_Artifacts_Mcp.yml'), 'utf8')
 
-  expect(artifacts).toContain('source: Continous_Integration_Mcp')
+  expect(artifacts).toContain('source: 01-Continous-Integration-MCP')
   expect(artifacts).toContain('resources.pipeline.mcpCi.sourceCommit')
   expect(artifacts).toContain('Build.SourceVersion')
   expect(artifacts).toContain('sources/mcp-host/scripts/package.mjs')
@@ -65,7 +65,7 @@ test('MCP release deploys only the artifact from its triggering pipeline', () =>
   expect(readdirSync(join(repositoryRoot, 'sources/mcp-host/pipelines'))).toContain('Release_Mcp.yml')
   const release = readFileSync(join(repositoryRoot, 'sources/mcp-host/pipelines/Release_Mcp.yml'), 'utf8')
 
-  expect(release).toContain('source: Create_Artifacts_Mcp')
+  expect(release).toContain('source: 02-Create-Artifacts-MCP')
   expect(release).toContain('artifact: drmuellers-cloud-mcp')
   expect(release).toContain('download: createArtifactsMcp')
   expect(release).toContain('likec4-mcp-*.zip')

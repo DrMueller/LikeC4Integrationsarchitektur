@@ -51,7 +51,7 @@ test('packages runtime files and model from the same revision without developmen
     assert.equal(JSON.parse(await readFile(join(outputDirectory, 'mcp-host/revision.json'), 'utf8')).revision, 'validated-commit')
 
     const artifactPipeline = await readFile(join(repositoryRoot, 'sources/mcp-host/pipelines/Create_Artifacts_Mcp.yml'), 'utf8')
-    assert.match(artifactPipeline, /source: Continous_Integration_Mcp/)
+    assert.match(artifactPipeline, /source: 01-Continous-Integration-MCP/)
     assert.match(artifactPipeline, /resources\.pipeline\.mcpCi\.sourceCommit/)
     assert.match(artifactPipeline, /Build\.SourceVersion/)
     assert.match(artifactPipeline, /MCP_PACKAGE_OUTPUT/)
@@ -92,7 +92,7 @@ test('refuses to delete an output directory inside the source workspace', async 
 test('MCP CI is triggered by successful Site CI and runs only MCP tests', async () => {
   const ci = await readFile(join(repositoryRoot, 'sources/mcp-host/pipelines/Continous_Integration_Mcp.yml'), 'utf8')
 
-  assert.match(ci, /source: Continous_Integration_Site/)
+  assert.match(ci, /source: 01-Continous-Integration-Site/)
   assert.match(ci, /resources\.pipeline\.modelCi\.sourceCommit/)
   assert.match(ci, /Build\.SourceVersion/)
   assert.match(ci, /workingDirectory: \$\(Build\.SourcesDirectory\)\/sources\/mcp-host/)
@@ -103,7 +103,7 @@ test('MCP CI is triggered by successful Site CI and runs only MCP tests', async 
 test('MCP release downloads and deploys the triggering MCP artifact without rebuilding', async () => {
   const release = await readFile(join(repositoryRoot, 'sources/mcp-host/pipelines/Release_Mcp.yml'), 'utf8')
 
-  assert.match(release, /source: Create_Artifacts_Mcp/)
+  assert.match(release, /source: 02-Create-Artifacts-MCP/)
   assert.match(release, /download: createArtifactsMcp/)
   assert.match(release, /artifact: drmuellers-cloud-mcp/)
   assert.match(release, /likec4-mcp-\*\.zip/)
