@@ -32,15 +32,16 @@ steps:
       checkLatest: false
 
   - script: npm ci
-    workingDirectory: mcp-host
+    workingDirectory: $(Build.SourcesDirectory)/sources/mcp-host
     displayName: Install MCP host dependencies
 
   - script: npm test
-    workingDirectory: mcp-host
+    workingDirectory: $(Build.SourcesDirectory)/sources/mcp-host
     displayName: Test MCP host
 
-  - script: node mcp-host/scripts/package.mjs
+  - script: node sources/mcp-host/scripts/package.mjs
     displayName: Package MCP host and validated model
+    workingDirectory: $(Build.SourcesDirectory)
     env:
       MCP_PACKAGE_OUTPUT: '$(Build.ArtifactStagingDirectory)/mcp-package'
       MCP_SOURCE_REVISION: '$(resources.pipeline.modelCi.sourceCommit)'

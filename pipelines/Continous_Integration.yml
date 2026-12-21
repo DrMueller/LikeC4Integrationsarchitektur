@@ -16,19 +16,25 @@ steps:
       checkLatest: false
 
   - script: npm ci
+    workingDirectory: $(Build.SourcesDirectory)/models
     displayName: Install dependencies
 
   - script: npm run validate
+    workingDirectory: $(Build.SourcesDirectory)/models
     displayName: Validate LikeC4 model
 
   - script: npm run format:check
+    workingDirectory: $(Build.SourcesDirectory)/models
     displayName: Check LikeC4 formatting
 
   - script: npm test
+    workingDirectory: $(Build.SourcesDirectory)/models
     displayName: Run tests
 
   - script: npm run offen -- --strikt
+    workingDirectory: $(Build.SourcesDirectory)/models
     displayName: Check for open model values
 
   - script: npm run build
+    workingDirectory: $(Build.SourcesDirectory)/models
     displayName: Build static site

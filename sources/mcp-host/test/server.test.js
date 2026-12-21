@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
 import { EventEmitter, once } from 'node:events'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { PassThrough } from 'node:stream'
 import { afterEach, test } from 'node:test'
-import { startHost } from '../src/server.js'
+import { findWorkspace, startHost } from '../src/server.js'
 
 const hosts = []
 
@@ -17,6 +21,29 @@ test('requires an API key before starting the host', async () => {
   )
 })
 
+test('finds the model beside a source checkout and at a packaged workspace root', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'likec4-workspace-layout-'))
+  try {
+    const sourceHost = join(directory, 'sources', 'mcp-host')
+    const modelRoot = join(directory, 'models')
+    const packagedRoot = join(directory, 'runtime')
+    await mkdir(sourceHost, { recursive: true })
+    await mkdir(modelRoot, { recursive: true })
+    await mkdir(join(packagedRoot, 'mcp-host'), { recursive: true })
+    await mkdir(join(directory, 'sources', 'mcp-host'), { recursive: true })
+    await mkdir(join(directory, 'models'), { recursive: true })
+    await writeFile(join(modelRoot, 'likec4.config.json'), '{}')
+    await writeFile(join(packagedRoot, 'likec4.config.json'), '{}')
+    await writeFile(join(directory, 'models', 'likec4.config.json'), '{}')
+
+    assert.equal(findWorkspace(sourceHost), modelRoot)
+    assert.equal(findWorkspace(join(directory, 'sources', 'mcp-host')), join(directory, 'models'))
+    assert.equal(findWorkspace(join(packagedRoot, 'mcp-host')), packagedRoot)
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
+})
+
 test('spawns LikeC4 for the repository root and waits for readiness before listening', async () => {
   let releaseReadiness
   const readiness = new Promise(resolve => { releaseReadiness = resolve })
@@ -28,7 +55,7 @@ test('spawns LikeC4 for the repository root and waits for readiness before liste
   let hostStarted = false
   const hostPromise = startHost({
     env: { MCP_API_KEY: 'test-key', PORT: '0', LIKEC4_PORT: '33336' },
-    rootDirectory: 'C:/source',
+    rootDirectory: findWorkspace('C:/source/sources/mcp-host'),
     spawnImpl: (command, args, options) => {
       spawnExecutable = command
       spawnCommand = command
@@ -54,11 +81,11 @@ test('spawns LikeC4 for the repository root and waits for readiness before liste
   const host = await hostPromise
   hosts.push(host)
 
-  assert.match(spawnOptions.cwd.replaceAll('\\', '/'), /C:\/source\/mcp-host$/)
+  assert.match(spawnOptions.cwd.replaceAll('\\', '/'), /[/\\]sources[/\\]mcp-host$/)
   assert.equal(spawnExecutable, process.execPath)
   assert.notEqual(spawnOptions.shell, true)
-  assert.match(spawnArguments[0], /mcp-host[\\/]node_modules[\\/]@likec4[\\/]mcp[\\/]bin[\\/]likec4-mcp\.mjs$/)
-  assert.match(spawnArguments.join(' '), /--http --port 33336 C:\/source/)
+  assert.match(spawnArguments[0], /sources[\\/]mcp-host[\\/]node_modules[\\/]@likec4[\\/]mcp[\\/]bin[\\/]likec4-mcp\.mjs$/)
+  assert.match(spawnArguments.join(' ').replaceAll('\\', '/'), /--http --port 33336 C:\/source\/sources\/mcp-host$/)
   assert.equal(spawnEnvironment.MCP_API_KEY, undefined)
   assert.equal(host.server.listening, true)
   assert.equal(host.server.address().port > 0, true)

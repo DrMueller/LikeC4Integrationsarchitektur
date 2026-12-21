@@ -5,7 +5,9 @@ This service exposes the repository's LikeC4 model to remote MCP clients through
 ## Runtime
 
 - Azure App Service: Linux, Node.js 22 runtime compatible with LikeC4's Node.js `>=22.23.3` requirement.
-- Startup command: `npm --prefix mcp-host start`.
+- Source project: this directory, `sources/mcp-host/`, with an independent npm lockfile.
+- Local checks from the repository root: `npm --prefix sources/mcp-host ci` and `npm --prefix sources/mcp-host test`.
+- Startup command inside the App Service ZIP: `npm --prefix mcp-host start`.
 - Public routes: `https://<app-service-host>/mcp` and `https://<app-service-host>/health`.
 - The MCP transport is Streamable HTTP. Configure clients to send `Authorization: Bearer <key>` on every MCP request.
 - The service starts LikeC4 MCP 1.61.1 as a child process on port 33336. Only the proxy listens on App Service `PORT`.
@@ -24,7 +26,7 @@ The API key is shared access, not user identity. Anyone holding it can read the 
 
 ## Deployment
 
-`pipelines/Mcp_AppService.yml` is separate from the Static Web Apps pipelines. It runs after the successful model CI pipeline, checks out that pipeline run's exact validated commit, installs and tests the MCP host, packages the host plus root LikeC4 sources and assets, and deploys a revision-stamped ZIP. The package includes `revision.json` for traceability. Redeploy a previously built package to roll back.
+`pipelines/Mcp_AppService.yml` is separate from the Static Web Apps pipelines. It runs after the successful model CI pipeline, checks out that pipeline run's exact validated commit, installs and tests the MCP host, packages the host from `sources/mcp-host/` plus the model project from `models/`, and deploys a revision-stamped ZIP. The package includes `revision.json` for traceability. In the ZIP, LikeC4 configuration/model/views/assets stay at the ZIP root and the host remains under `mcp-host/`, so the startup command is unchanged. Redeploy a previously built package to roll back.
 
 App Service must not enable remote build for this package because the deployment artifact includes the production dependencies. The pipeline configures `SCM_DO_BUILD_DURING_DEPLOYMENT=false`.
 

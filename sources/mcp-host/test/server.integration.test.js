@@ -7,7 +7,7 @@ import { after, test } from 'node:test'
 import { startHost } from '../src/server.js'
 
 let host
-const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../models')
 
 after(async () => host?.close())
 

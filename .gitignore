@@ -1,5 +1,13 @@
 node_modules/
+**/node_modules/
 dist/
+**/dist/
+pipelines/terraform/.terraform/
+pipelines/terraform/terraform.tfstate.d/
+pipelines/terraform/*.tfstate
+pipelines/terraform/*.tfstate.*
+pipelines/terraform/*.tfplan
+# Ignore any local cache/state left at the former Terraform path during migration.
 infra/terraform/.terraform/
 infra/terraform/terraform.tfstate.d/
 infra/terraform/*.tfstate

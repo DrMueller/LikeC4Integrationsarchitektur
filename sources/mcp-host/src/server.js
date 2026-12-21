@@ -1,7 +1,8 @@
 import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { once } from 'node:events'
 import { fileURLToPath } from 'node:url'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { createProxyServer } from './proxy.js'
 
 const readinessTimeoutMs = 30_000
@@ -9,7 +10,7 @@ const shutdownTimeoutMs = 5_000
 
 export async function startHost({
   env = process.env,
-  rootDirectory = resolve(fileURLToPath(new URL('../..', import.meta.url))),
+  rootDirectory = findWorkspace(resolve(dirname(fileURLToPath(import.meta.url)), '..')),
   spawnImpl = spawn,
   fetchImpl = fetch,
   hostName = '0.0.0.0',
@@ -26,7 +27,7 @@ export async function startHost({
   }
 
   const executable = process.execPath
-  const hostDirectory = join(rootDirectory, 'mcp-host')
+  const hostDirectory = resolve(fileURLToPath(new URL('..', import.meta.url)))
   const cliEntryPoint = join(hostDirectory, 'node_modules', '@likec4', 'mcp', 'bin', 'likec4-mcp.mjs')
   const child = spawnImpl(executable, [cliEntryPoint, '--http', '--port', String(childPort), rootDirectory], {
     cwd: hostDirectory,
@@ -115,6 +116,18 @@ export async function startHost({
   }
 
   return { server, child, close }
+}
+
+export function findWorkspace(startDirectory) {
+  const sourceRoot = resolve(startDirectory)
+  const packagedRoot = resolve(sourceRoot, '..')
+  const modelsRoot = resolve(sourceRoot, '..', '..', 'models')
+  const repositoryModelsRoot = resolve(sourceRoot, '..', '..', '..', 'models')
+  if (existsSync(join(sourceRoot, 'likec4.config.json'))) return sourceRoot
+  if (existsSync(join(packagedRoot, 'likec4.config.json'))) return packagedRoot
+  if (existsSync(join(modelsRoot, 'likec4.config.json'))) return modelsRoot
+  if (existsSync(join(repositoryModelsRoot, 'likec4.config.json'))) return repositoryModelsRoot
+  return sourceRoot
 }
 
 async function waitForReadiness({ childPort, childExited, fetchImpl, timeoutMs, pollIntervalMs }) {
